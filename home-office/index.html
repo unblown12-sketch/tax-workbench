@@ -151,8 +151,8 @@ button:disabled{cursor:default;opacity:.55}
 .scope b{flex:0 0 auto;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--neutral-bg);color:var(--neutral);font-size:10.5px;font-weight:750;line-height:18px;text-align:center;letter-spacing:0}
 .scope[aria-pressed=true]{background:var(--surface);color:var(--text);font-weight:750;box-shadow:0 1px 2px rgba(23,37,30,.08),0 2px 8px rgba(23,37,30,.08)}
 .scope[aria-pressed=true] b{background:var(--selected);color:var(--on-selected)}
-.scope[aria-pressed=true][data-scope=hyungrae] b{background:var(--hy-bg);color:var(--hy)}
-.scope[aria-pressed=true][data-scope=minhee] b{background:var(--mh-bg);color:var(--mh)}
+.scope[aria-pressed=true][data-scope=self] b{background:var(--hy-bg);color:var(--hy)}
+.scope[aria-pressed=true][data-scope=family] b{background:var(--mh-bg);color:var(--mh)}
 .scope:active:not([aria-pressed=true]){background:var(--pressed)}
 @media (prefers-color-scheme:dark){.scope[aria-pressed=true]{background:var(--surface);box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 2px 8px rgba(0,0,0,.35)}}
 @media (max-width:360px){.scope{font-size:11.5px;gap:3px}.scope b{min-width:16px;padding:0 4px}}
@@ -180,6 +180,32 @@ button:disabled{cursor:default;opacity:.55}
 .card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;min-width:0;padding:14px;border:1px solid var(--border);border-radius:16px;background:var(--surface);min-height:112px;box-shadow:var(--shadow);
   transition:opacity .25s,transform .25s;animation:cardIn .32s ease both}
 .card.leaving{opacity:0;transform:translateX(24px) scale(.98)}
+/* 선택 체크박스(왼쪽) — '챙겼어요'(오른쪽 버튼)와 분리 */
+.card{grid-template-columns:44px minmax(0,1fr) auto;padding-left:6px}
+.card>.sel-box{grid-column:1;grid-row:1/span 2;align-self:center}
+.card>.card-top{grid-column:2/-1}
+.card>.card-main{grid-column:2}
+.card>.card-side{grid-column:3}
+.card.sel{border-color:var(--selected);box-shadow:0 0 0 1px var(--selected)}
+.sel-box{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;min-height:44px;padding:0;border:0;background:none;color:var(--text);border-radius:12px;font-size:13px;font-weight:700;touch-action:manipulation}
+.sel-box .bx{position:relative;flex:0 0 auto;width:22px;height:22px;border-radius:7px;border:2px solid var(--control-border);background:var(--surface);transition:background .12s,border-color .12s}
+.sel-box[aria-checked=true] .bx,.sel-box[aria-checked=mixed] .bx{background:var(--selected);border-color:var(--selected)}
+.sel-box[aria-checked=true] .bx::after{content:"";position:absolute;left:5px;top:1px;width:5px;height:11px;border:solid var(--on-selected);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.sel-box[aria-checked=mixed] .bx::after{content:"";position:absolute;left:3px;right:3px;top:8px;height:2.5px;border-radius:2px;background:var(--on-selected)}
+.sel-box:active .bx{transform:scale(.92)}
+.selbar{display:flex;align-items:center;gap:6px;min-width:0;min-height:54px;padding:4px 6px 4px 6px;border-radius:14px;background:var(--surface);border:1px solid var(--border)}
+.selbar .sel-box{padding:0 8px 0 0}
+.selbar .sel-n{flex:1 1 auto;min-width:0;font-size:12px;font-weight:650;color:var(--muted);white-space:nowrap}
+.selbar .btn{min-width:88px}
+/* 긴급! — 글자 배지 + 왼쪽 강조 바 + 옅은 danger 배경 */
+.card.urgent{background:var(--danger-bg);background:color-mix(in srgb,var(--danger-bg) 60%,var(--surface));border-color:var(--danger);box-shadow:inset 5px 0 0 var(--danger)}
+.card.urgent.sel{box-shadow:inset 5px 0 0 var(--danger),0 0 0 1px var(--selected)}
+.tag.urgent{background:var(--danger);color:var(--surface);font-weight:750}
+.list-sec{display:flex;align-items:center;gap:6px;margin:6px 2px -2px;font-size:13px;font-weight:750;line-height:1.3;color:var(--danger)}
+.list-sec b{min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--danger-bg);color:var(--danger);font-size:11px;line-height:18px;text-align:center}
+.seg button.urg{min-height:44px}
+.seg button.urg[aria-pressed=true]{background:var(--danger);color:var(--surface);border-color:var(--danger)}
+.done-hint{margin:6px 0 0;font-size:12px;color:var(--muted)}
 @keyframes cardIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .card-top{grid-column:1/-1;display:flex;align-items:center;gap:6px;justify-content:space-between;min-width:0;flex-wrap:wrap}
 .tags{display:flex;gap:4px;flex-wrap:wrap;min-width:0}
@@ -187,11 +213,11 @@ button:disabled{cursor:default;opacity:.55}
 .tag.me{background:var(--neutral-bg);color:var(--neutral)}
 .tag.who{gap:4px;font-weight:750}
 .tag.who::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.85}
-.tag.who.hyungrae{background:var(--hy-bg);color:var(--hy)}
-.tag.who.minhee{background:var(--mh-bg);color:var(--mh)}
+.tag.who.self{background:var(--hy-bg);color:var(--hy)}
+.tag.who.family{background:var(--mh-bg);color:var(--mh)}
 .tag.who.common{background:var(--cm-bg);color:var(--cm)}
-.seg.who button[aria-pressed=true][data-scope=hyungrae]{background:var(--hy-bg);color:var(--hy);border-color:var(--hy)}
-.seg.who button[aria-pressed=true][data-scope=minhee]{background:var(--mh-bg);color:var(--mh);border-color:var(--mh)}
+.seg.who button[aria-pressed=true][data-scope=self]{background:var(--hy-bg);color:var(--hy);border-color:var(--hy)}
+.seg.who button[aria-pressed=true][data-scope=family]{background:var(--mh-bg);color:var(--mh);border-color:var(--mh)}
 .due{display:inline-flex;align-items:center;gap:3px;min-height:22px;padding:3px 8px;border-radius:8px;font-size:11px;font-weight:700;line-height:1.3;white-space:nowrap}
 .due.danger{background:var(--danger-bg);color:var(--danger)}.due.warn{background:var(--warn-bg);color:var(--warn)}.due.neutral{background:var(--neutral-bg);color:var(--neutral)}
 .card-main{min-width:0;display:flex;flex-direction:column;justify-content:center}
@@ -289,8 +315,9 @@ button:disabled{cursor:default;opacity:.55}
 a.action{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:12px;background:var(--green);color:var(--on-green);font-weight:700;font-size:13px;text-decoration:none}
 
 @media (max-width:340px){
-  .card{grid-template-columns:minmax(0,1fr)}
-  .card-side{justify-content:flex-start}
+  .card{grid-template-columns:44px minmax(0,1fr)}
+  .card>.sel-box{grid-row:1/span 3}
+  .card>.card-side{grid-column:2;justify-content:flex-start}
   .stage{padding-top:96px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
@@ -406,13 +433,13 @@ function isView(f){return f==='all'||f==='today'}
 var ITEM_CATS=CATS.filter(function(c){return !isView(c.id)});
 var KIND_VERB={pay:'납부',order:'주문',reply:'답장'};
 var KEY='homeoffice.v2',SCOPE_KEY='homeoffice.scope';
-var SCOPES=[{id:'all',name:'전체'},{id:'hyungrae',name:'내 할 일',short:'나'},{id:'minhee',name:'가족 할 일',short:'가족'}];
+var SCOPES=[{id:'all',name:'전체'},{id:'self',name:'내 할 일',short:'나'},{id:'family',name:'가족 할 일',short:'가족'}];
 var SCOPE={};SCOPES.forEach(function(s){SCOPE[s.id]=s});
 var OWNERS=SCOPES.slice(1);/* 새 항목·수정 시 담당 선택지: 나 / 가족 */
 /* 'common'은 예전 '공통 할 일' 데이터 호환용 — '전체'에서만 보이고 '공통' 배지로 표시 */
 var LEGACY_COMMON={id:'common',name:'공통',short:'공통'};
 function ownerOf(i){return SCOPE[i.scope]&&i.scope!=='all'?SCOPE[i.scope]:LEGACY_COMMON}
-function validOwner(s){return s==='hyungrae'||s==='minhee'}
+function validOwner(s){return s==='self'||s==='family'}
 function normalizeItem(i){
   if(!i||typeof i!=='object')return null;
   if(!i.id)i.id=uid();
@@ -437,30 +464,30 @@ function seed(){
   var t=Date.now();
   function it(o){o.id=o.id||uid();o.status='open';o.history=[{t:t-3600e3,text:'아침 브리핑에서 정리했어요'}];o.kind=o.kind||'direct';return o}
   return {v:2,items:[
-    it({cat:'notice',scope:'minhee',title:'동의서 제출하기',meta:'놓친 것, '+md(addDays(-6)).split(' ')[0]+' 알림장',due:addDays(-1)}),
-    it({cat:'notice',scope:'minhee',title:'아이 여벌 옷 한 벌',meta:md(addDays(-1)).split(' ')[0]+' 알림장',act:addDays(0),label:'오늘 등원'}),
-    it({cat:'notice',scope:'hyungrae',title:'체험 동의서 내기',meta:'낼 것, '+md(addDays(-6)).split(' ')[0]+' 알림장',due:addDays(1)}),
-    it({cat:'notice',scope:'hyungrae',title:'12월 특별활동비 38,000원',meta:'돈, '+md(addDays(-3)).split(' ')[0]+' 공지',due:addDays(3),kind:'pay',amount:38000}),
-    it({cat:'notice',scope:'minhee',title:'선생님께 하원 시간 변경 답장',meta:'답장, 오늘 아침 알림장',due:addDays(0),kind:'reply'}),
-    it({cat:'notice',scope:'hyungrae',title:'낮잠 이불 세탁해서 보내기',meta:'보낼 것, '+md(addDays(-2)).split(' ')[0]+' 알림장',due:addDays(2)}),
-    it({cat:'notice',scope:'minhee',title:'크리스마스 행사 빨간 옷 준비',meta:'준비물, '+md(addDays(-1)).split(' ')[0]+' 가정통신문',due:addDays(14)}),
-    it({cat:'schedule',scope:'minhee',title:'아이 예방접종',meta:'가족 일정 · 소아과',act:addDays(0),time:'15:30'}),
-    it({cat:'schedule',scope:'minhee',title:'영유아 검진 문진표 작성',meta:'검진 예약 확인 문자',due:addDays(-1),urgent:true}),
-    it({cat:'schedule',scope:'hyungrae',title:'주말 가족 외식 예약 확인',meta:'예약 확인 메일',act:addDays(3),time:'18:00'}),
-    it({cat:'parcel',scope:'hyungrae',title:'생필품 택배 받기',meta:'배송 알림, 오늘',act:addDays(0),label:'오늘 도착 예정'}),
-    it({cat:'parcel',scope:'minhee',title:'아이 겨울 부츠',meta:'배송 알림, '+md(addDays(-2)).split(' ')[0],review:'도착일 미확인'}),
-    it({cat:'home',scope:'hyungrae',title:'물티슈 리필 2팩',meta:'가져갈 것, '+md(addDays(-7)).split(' ')[0]+' 알림장',act:addDays(0),kind:'order'}),
-    it({cat:'home',scope:'minhee',title:'분유 1통',meta:'재고 메모 · 2일분 남음',due:addDays(2),kind:'order'}),
-    it({cat:'home',scope:'hyungrae',title:'세탁 세제 채우기',meta:'공동 쇼핑 목록',act:addDays(0)}),
-    it({cat:'home',scope:'hyungrae',title:'가습기 필터 교체',meta:'정기 알림 · 3개월',due:addDays(4)}),
-    it({cat:'memo',scope:'hyungrae',title:'아이 낮잠 이불 가져오기',meta:'가져갈 것, 매달 첫 주 금요일',act:addDays(2)}),
-    it({cat:'memo',scope:'minhee',title:'관리비 자동이체 확인',meta:'가족 메모',due:addDays(5)}),
-    it({cat:'memo',scope:'hyungrae',title:'할머니 생신 선물 고르기',meta:'가족 전달사항',mine:true})
+    it({cat:'notice',scope:'family',title:'동의서 제출하기',meta:'놓친 것, '+md(addDays(-6)).split(' ')[0]+' 알림장',due:addDays(-1)}),
+    it({cat:'notice',scope:'family',title:'아이 여벌 옷 한 벌',meta:md(addDays(-1)).split(' ')[0]+' 알림장',act:addDays(0),label:'오늘 등원'}),
+    it({cat:'notice',scope:'self',title:'체험 동의서 내기',meta:'낼 것, '+md(addDays(-6)).split(' ')[0]+' 알림장',due:addDays(1)}),
+    it({cat:'notice',scope:'self',title:'12월 특별활동비 38,000원',meta:'돈, '+md(addDays(-3)).split(' ')[0]+' 공지',due:addDays(3),kind:'pay',amount:38000}),
+    it({cat:'notice',scope:'family',title:'선생님께 하원 시간 변경 답장',meta:'답장, 오늘 아침 알림장',due:addDays(0),kind:'reply'}),
+    it({cat:'notice',scope:'self',title:'낮잠 이불 세탁해서 보내기',meta:'보낼 것, '+md(addDays(-2)).split(' ')[0]+' 알림장',due:addDays(2)}),
+    it({cat:'notice',scope:'family',title:'크리스마스 행사 빨간 옷 준비',meta:'준비물, '+md(addDays(-1)).split(' ')[0]+' 가정통신문',due:addDays(14)}),
+    it({cat:'schedule',scope:'family',title:'아이 예방접종',meta:'가족 일정 · 소아과',act:addDays(0),time:'15:30'}),
+    it({cat:'schedule',scope:'family',title:'영유아 검진 문진표 작성',meta:'검진 예약 확인 문자',due:addDays(-1),urgent:true}),
+    it({cat:'schedule',scope:'self',title:'주말 가족 외식 예약 확인',meta:'예약 확인 메일',act:addDays(3),time:'18:00'}),
+    it({cat:'parcel',scope:'self',title:'생필품 택배 받기',meta:'배송 알림, 오늘',act:addDays(0),label:'오늘 도착 예정'}),
+    it({cat:'parcel',scope:'family',title:'아이 겨울 부츠',meta:'배송 알림, '+md(addDays(-2)).split(' ')[0],review:'도착일 미확인'}),
+    it({cat:'home',scope:'self',title:'물티슈 리필 2팩',meta:'가져갈 것, '+md(addDays(-7)).split(' ')[0]+' 알림장',act:addDays(0),kind:'order'}),
+    it({cat:'home',scope:'family',title:'분유 1통',meta:'재고 메모 · 2일분 남음',due:addDays(2),kind:'order'}),
+    it({cat:'home',scope:'self',title:'세탁 세제 채우기',meta:'공동 쇼핑 목록',act:addDays(0)}),
+    it({cat:'home',scope:'self',title:'가습기 필터 교체',meta:'정기 알림 · 3개월',due:addDays(4)}),
+    it({cat:'memo',scope:'self',title:'아이 낮잠 이불 가져오기',meta:'가져갈 것, 매달 첫 주 금요일',act:addDays(2)}),
+    it({cat:'memo',scope:'family',title:'관리비 자동이체 확인',meta:'가족 메모',due:addDays(5)}),
+    it({cat:'memo',scope:'self',title:'할머니 생신 선물 고르기',meta:'가족 전달사항',mine:true})
   ],dels:[],brief:{notice:{N:44,S:37,R:1}},syncedAt:t};
 }
 var db;
 function load(){
-  try{var raw=localStorage.getItem(KEY);if(raw){var o=JSON.parse(raw);if(o&&Array.isArray(o.items)&&(o.v==null||o.v===2)){db=normalize(o);save();return}}}catch(e){}
+  try{var raw=localStorage.getItem(KEY);if(raw){var o=JSON.parse(raw);if(o&&Array.isArray(o.items)&&(o.v==null||o.v===2)){db=normalize(o);housekeep(true);save();return}}}catch(e){}
   db=seed();save();
 }
 function readStored(){try{var o=JSON.parse(localStorage.getItem(KEY));return o&&Array.isArray(o.items)&&(o.v==null||o.v===2)?normalize(o):null}catch(e){return null}}
@@ -500,13 +527,41 @@ function dueBadge(i){
   if(i.act&&i.act<=T)return {tone:'warn',text:'오늘'+ts,full:longDate(i.act)+ts};
   if(i.due===T1)return {tone:'warn',text:'내일'+ts+'까지',full:longDate(T1)+ts+'까지'};
   var d=i.due||i.act;if(d)return {tone:'neutral',text:md(d)+ts,full:longDate(d)+ts+(i.due?'까지':'')};
+  if(i.undatedFrom)return {tone:'neutral',text:'일정 미정',full:'일정 미정 · 원래 '+(/^\d{4}-\d{2}-\d{2}$/.test(i.undatedFrom)?longDate(i.undatedFrom):i.undatedFrom)};
   return null;
+}
+/* ================= 자동 정리 (로드·동기화·탭 복귀 때) =================
+   그날 할 일(act)이 지난 미완료 → '일정 미정'으로 옮김(원래 날짜는 undatedFrom에 보존). 기한(due)은 건드리지 않음.
+   완료 후 5일(5×24시간) 이상 지난 완료 항목 → 자동 삭제(가리키는 dels도 정리). doneAt 없음·미래 시각은 유지.
+   변경이 있을 때만 저장(noSave면 호출한 쪽이 저장). 렌더링 중에는 부르지 않음. */
+var DONE_TTL=5*24*60*60*1000;
+function housekeep(noSave){
+  if(!db||!Array.isArray(db.items))return false;
+  var T=today(),now=Date.now(),changed=false,gone={};
+  db.items=db.items.filter(function(i){
+    if(i.status==='done'&&typeof i.doneAt==='number'&&now-i.doneAt>=DONE_TTL){gone[i.id]=true;changed=true;return false}
+    return true;
+  });
+  if(changed&&Array.isArray(db.dels))db.dels=db.dels.filter(function(x){return !gone[x.itemId]});
+  db.items.forEach(function(i){
+    if(i.status==='done'||!i.act||!(i.act<T))return;
+    i.undatedFrom=i.act;if(i.time)i.undatedTime=i.time;
+    delete i.act;delete i.time;
+    if(!Array.isArray(i.history))i.history=[];
+    log(i,"날짜가 지나 '일정 미정'으로 옮겼어요");changed=true;
+  });
+  if(changed&&!noSave)save();
+  return changed;
 }
 var DSTATE={requested:'요청됨',working:'맡는 중',done:'완료',failed:'실패',cancelled:'취소됨'};
 
 /* ================= state ================= */
 var filter='all',showDone=false,scope='all';
 try{var _s=localStorage.getItem(SCOPE_KEY);if(_s&&SCOPE[_s])scope=_s}catch(e){}
+/* 일괄 선택 — 이 기기·이 탭에만 있는 UI 상태라 sessionStorage에만 둠(homeoffice.v2에는 저장 안 함) */
+var SEL_KEY='homeoffice.sel',sel={};
+try{var _sel=JSON.parse(sessionStorage.getItem(SEL_KEY));if(Array.isArray(_sel))_sel.forEach(function(id){if(typeof id==='string')sel[id]=true})}catch(e){}
+function saveSel(){try{sessionStorage.setItem(SEL_KEY,JSON.stringify(Object.keys(sel)))}catch(e){}}
 
 /* ================= render ================= */
 function render(){
@@ -576,8 +631,9 @@ function card(i){
   var b=dueBadge(i),d=activeDel(i),line=null;
   if(d&&(d.state==='requested'||d.state==='working'))line=h('span',{class:'deleg-line'},'◷ '+d.by+' 담당 · '+DSTATE[d.state]+(d.cancelPending?' · 취소 확인 중':''));
   else if(d&&d.state==='failed')line=h('span',{class:'deleg-line bad'},'! 실패 · 다시 맡길 수 있어요');
-  return h('article',{class:'card','data-id':i.id},
-    h('div',{class:'card-top'},h('div',{class:'tags'},whoTag(i),h('span',{class:'tag',text:CAT[i.cat].name}),i.mine?h('span',{class:'tag me',text:'나만 보기'}):null),
+  return h('article',{class:'card'+(i.urgent?' urgent':'')+(sel[i.id]?' sel':''),'data-id':i.id},
+    selBox(sel[i.id]?'true':'false','‘'+i.title+'’ 선택',function(){toggleSel(i.id)}),
+    h('div',{class:'card-top'},h('div',{class:'tags'},i.urgent?h('span',{class:'tag urgent',text:'긴급!'}):null,whoTag(i),h('span',{class:'tag',text:CAT[i.cat].name}),i.mine?h('span',{class:'tag me',text:'나만 보기'}):null),
       b?h('span',{class:'due '+b.tone,'aria-label':b.full},b.text):null),
     h('div',{class:'card-main'},
       h('h3',{style:'margin:0;font:inherit'},h('button',{type:'button',class:'card-title','aria-label':i.title+', 상세 보기',onclick:function(e){openSheet('detail',{itemId:i.id},e.currentTarget)}},
@@ -587,6 +643,7 @@ function card(i){
 function renderList(){
   var wrap=$('items');wrap.textContent='';
   var list=visibleItems().sort(sortItems);
+  pruneSel(list);
   if(!list.length){
     var nm=CAT[filter].name,sp=scope!=='all'?SCOPE[scope].name+'에 ':'';
     wrap.append(h('div',{class:'empty'},h('div',{class:'ic','aria-hidden':'true'},'✓'),
@@ -595,7 +652,57 @@ function renderList(){
       h('button',{type:'button',class:'btn outline',onclick:function(e){openSheet('add',{cat:isView(filter)?'memo':filter,scope:scope},e.currentTarget)}},(isView(filter)?'할 일':nm)+' 추가')));
     return;
   }
-  list.forEach(function(i){wrap.append(card(i))});
+  wrap.append(selBar());
+  /* 긴급 항목을 맨 위로 모음 — 한 목록을 둘로 나눌 뿐이라 같은 항목이 두 번 나오지 않음 */
+  var urg=list.filter(function(i){return !!i.urgent}),rest=list.filter(function(i){return !i.urgent});
+  if(urg.length)wrap.append(h('h2',{class:'list-sec',id:'urgent-sec'},h('span',{text:'긴급!'}),h('b',{'aria-label':urg.length+'개',text:String(urg.length)})));
+  urg.concat(rest).forEach(function(i){wrap.append(card(i))});
+  updateSel();
+}
+/* ---------- 일괄 선택 ---------- */
+function selBox(checked,label,onclick,extra){
+  return h('button',{type:'button',class:'sel-box',role:'checkbox','aria-checked':checked,'aria-label':label,onclick:onclick},h('span',{class:'bx','aria-hidden':'true'}),extra||null);
+}
+/* 필터·영역이 바뀌어 안 보이게 된 항목은 선택에서 뺌 */
+function pruneSel(list){
+  var vis={},ch=false;list.forEach(function(i){vis[i.id]=true});
+  Object.keys(sel).forEach(function(id){if(!vis[id]){delete sel[id];ch=true}});
+  if(ch)saveSel();
+}
+function selBar(){
+  var all=selBox('false','전체 선택·해제',toggleAllSel,h('span',{'aria-hidden':'true',text:'전체 선택'}));all.id='sel-all';
+  return h('div',{class:'selbar',role:'group','aria-label':'선택 관리'},all,
+    h('span',{class:'sel-n',id:'sel-n','aria-live':'polite',text:'0개 선택'}),
+    h('button',{type:'button',class:'btn danger',id:'sel-del','data-act':'bulk-delete',disabled:true,onclick:deleteSelected},'선택 삭제'));
+}
+function shownIds(){return [].map.call(document.querySelectorAll('#items .card[data-id]'),function(c){return c.getAttribute('data-id')})}
+function updateSel(){
+  var cards=document.querySelectorAll('#items .card[data-id]'),n=0;
+  [].forEach.call(cards,function(c){var on=!!sel[c.getAttribute('data-id')];if(on)n++;c.classList.toggle('sel',on);var b=c.querySelector('.sel-box');if(b)b.setAttribute('aria-checked',String(on))});
+  var all=$('sel-all');if(!all)return;
+  all.setAttribute('aria-checked',n===0?'false':n===cards.length?'true':'mixed');
+  $('sel-n').textContent=n+'개 선택';
+  var del=$('sel-del');del.disabled=!n;del.setAttribute('aria-label',n?'선택한 '+n+'개 삭제':'선택 삭제');
+}
+function toggleSel(id){if(sel[id])delete sel[id];else sel[id]=true;saveSel();updateSel()}
+function toggleAllSel(){
+  var ids=shownIds(),every=ids.length&&ids.every(function(id){return sel[id]});
+  ids.forEach(function(id){if(every)delete sel[id];else sel[id]=true});saveSel();updateSel();
+}
+function deleteSelected(){
+  var want={};shownIds().forEach(function(id){if(sel[id])want[id]=true});
+  var removed=[];db.items.forEach(function(it,k){if(want[it.id])removed.push({idx:k,item:it})});
+  if(!removed.length)return;
+  var gone=db.dels.filter(function(x){return want[x.itemId]});
+  db.items=db.items.filter(function(it){return !want[it.id]});db.dels=db.dels.filter(function(x){return !want[x.itemId]});
+  sel={};saveSel();save();render();
+  var f=$('sel-all')||document.querySelector('#chips .chip[aria-pressed=true]');if(f)f.focus({preventScroll:true});
+  toast(removed.length+'개 삭제했어요',function(){
+    var back=0;
+    removed.forEach(function(r){if(getItem(r.item.id))return;db.items.splice(Math.min(r.idx,db.items.length),0,r.item);back++});
+    gone.forEach(function(d){if(!db.dels.some(function(x){return x.id===d.id}))db.dels.push(d)});
+    save();render();toast(back+'개를 되돌렸어요.');
+  });
 }
 function renderDone(){
   var done=db.items.filter(function(i){return i.status==='done'}).sort(function(a,b){return b.doneAt-a.doneAt});
@@ -608,6 +715,7 @@ function renderDone(){
     wrap.append(h('div',{class:'done-row'},h('div',{class:'x'},h('b',{text:i.title}),h('small',{text:(i.doneBy||ME)+' · '+stamp(i.doneAt)+(viaDel?' · 위임 완료':'')})),
       viaDel?null:h('button',{type:'button',class:'btn ghost',style:'min-width:44px','aria-label':i.title+' 완료 취소',onclick:function(){reopen(i.id)}},'되돌리기')));
   });
+  wrap.append(h('p',{class:'done-hint',text:'완료한 날로부터 5일이 지나면 자동으로 정리돼요.'}));
 }
 function renderDelegCount(){var n=db.dels.filter(function(d){return d.state==='requested'||d.state==='working'}).length;var el=$('deleg-n');el.hidden=!n;el.textContent=String(n);
   $('delegations').setAttribute('aria-label','위임함'+(n?', 진행 중 '+n+'건':''))}
@@ -651,7 +759,7 @@ function doSync(){
   var s=$('sync'),r=$('refresh');if(s.classList.contains('busy'))return;
   s.classList.add('busy');s.lastChild.textContent='동기화 중';r.disabled=true;
   setTimeout(function(){
-    db=readStored()||db;loadNotes();
+    db=readStored()||db;loadNotes();housekeep(true);
     db.syncedAt=Date.now();save();s.classList.remove('busy');s.lastChild.textContent='동기화됨';r.disabled=false;render();toast('최신 상태로 동기화했어요.');
   },700);
 }
@@ -815,6 +923,11 @@ function sDetail(body,d){
     toast('‘'+short(i.title,12)+'’ '+s.name+'(으)로 옮겼어요.')}},s.name))});
   body.append(h('div',{class:'field'},h('span',{class:'lb',text:'담당 영역'}),who,
     validOwner(i.scope)?null:h('span',{class:'hint',text:'예전 ‘공통’ 항목이에요. 담당을 고르면 해당 탭에도 보여요.'})));
+  body.append(urgentField(!!i.urgent,function(on){
+    if(on)i.urgent=true;else delete i.urgent;
+    log(i,ME+(on?'이(가) 긴급으로 표시했어요':'이(가) 긴급 표시를 해제했어요'));save();render();drawSheet();
+    var nb=$('sheet-body').querySelector('[data-act=urgent]');if(nb)nb.focus({preventScroll:true});
+    toast('‘'+short(i.title,12)+'’ '+(on?'긴급으로 표시했어요.':'긴급 표시를 해제했어요.'))}));
   // 날짜·시간 수정
   var k0=i.due?'due':i.act?'act':(i.cat==='schedule'?'act':'due');
   var ed=dateEditor('e',k0,i.due||i.act||'',(i.due?dueT(i):i.time)||'');
@@ -854,6 +967,13 @@ function sDetail(body,d){
   function disarm(){if(!document.contains(delBtn))return;delBtn.removeAttribute('data-armed');delBtn.className='btn ghost wide';delBtn.textContent='삭제';dhint.textContent=''}
   body.append(h('div',{class:'del-zone'},delBtn,dhint));
 }
+/* '긴급!' 토글 — 추가·상세 시트 공용. 켜짐은 색 + '✓' 글자로도 구분 */
+function urgentField(on,onToggle){
+  var b=h('button',{type:'button',class:'urg','data-act':'urgent','aria-pressed':String(on),onclick:function(){
+    on=!on;b.setAttribute('aria-pressed',String(on));b.textContent=on?'✓ 긴급!':'긴급!';onToggle(on)}},on?'✓ 긴급!':'긴급!');
+  return h('div',{class:'field'},h('span',{class:'lb',text:'긴급'}),h('div',{class:'seg',role:'group','aria-label':'긴급 표시'},b),
+    h('span',{class:'hint',text:'켜면 목록 맨 위 ‘긴급!’에 모여요.'}));
+}
 function sDismiss(body,d){
   var i=getItem(d.itemId);title('목록에서 제외할까요?');var reason=null;
   body.append(h('p',{text:'‘'+i.title+'’을(를) 목록에서 뺄게요. 원문과 이력은 남아요.'}));
@@ -869,9 +989,9 @@ function sAdd(body,d){
   var ed=dateEditor('f',cat==='schedule'?'act':'due','','',{min:today(),label:'날짜·시간 (선택)',hint:'비워 두면 메모가 아닌 항목은 오늘 할 일로 들어가요.'});var note=h('textarea',{id:'f-note',maxlength:'500',placeholder:'필요하면 메모를 남겨 주세요 (선택)'});
   var seg=h('div',{class:'seg',role:'group','aria-label':'분류'});
   ITEM_CATS.forEach(function(c){seg.append(h('button',{type:'button','data-cat':c.id,'aria-pressed':String(c.id===cat),onclick:function(e){cat=c.id;sheetDirty=true;if(!ed.touched)ed.setKind(cat==='schedule'?'act':'due');seg.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',String(x===e.currentTarget))})}},c.name))});
-  var mine=false,vis=h('div',{class:'seg',role:'group','aria-label':'공개 범위'});
+  var mine=false,urgent=false,vis=h('div',{class:'seg',role:'group','aria-label':'공개 범위'});
   [['공동',false],['나만 보기',true]].forEach(function(o){vis.append(h('button',{type:'button','aria-pressed':String(o[1]===mine),onclick:function(e){mine=o[1];vis.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',String(x===e.currentTarget))})}},o[0]))});
-  var owner=validOwner(d.scope)?d.scope:'hyungrae',who=h('div',{class:'seg who',role:'group','aria-label':'담당 영역'});
+  var owner=validOwner(d.scope)?d.scope:'self',who=h('div',{class:'seg who',role:'group','aria-label':'담당 영역'});
   OWNERS.forEach(function(s){who.append(h('button',{type:'button','data-scope':s.id,'aria-pressed':String(s.id===owner),onclick:function(e){owner=s.id;who.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',String(x===e.currentTarget))})}},s.name))});
   function dirty(){sheetDirty=!!(t.value||ed.date.value||note.value);err.textContent=''}
   [t,note].forEach(function(x){x.addEventListener('input',dirty)});ed.onchange=dirty;
@@ -880,6 +1000,7 @@ function sAdd(body,d){
       var it={id:uid(),cat:cat,scope:owner,title:v,meta:'직접 추가 · '+ME,kind:'direct',status:'open',mine:mine||undefined,history:[{t:Date.now(),text:ME+'이(가) 추가했어요'}]};
       var dv=ed.get();if(dv.date)applyDate(it,dv);else if(cat!=='memo')it.act=today();
       if(note.value.trim())it.note=note.value.trim().slice(0,500);
+      if(urgent)it.urgent=true;
       db.items.push(it);save();sheetDirty=false;closeSheet(true);
       filter=filter==='all'?'all':inToday(it)&&filter==='today'?'today':cat;
       if(scope!=='all'&&scope!==owner){scope=owner;try{localStorage.setItem(SCOPE_KEY,scope)}catch(x){}}
@@ -887,6 +1008,7 @@ function sAdd(body,d){
       var el=document.querySelector('.card[data-id="'+it.id+'"]');if(el)el.scrollIntoView({block:'center',behavior:reduceMotion?'auto':'smooth'});}},
     h('div',{class:'field'},h('label',{for:'f-title',text:'할 일'}),t,err),
     h('div',{class:'field'},h('span',{class:'lb',text:'담당 영역'}),who),
+    urgentField(false,function(on){urgent=on}),
     h('div',{class:'field'},h('span',{class:'lb',text:'분류'}),seg),
     ed.el,
     h('div',{class:'field'},h('span',{class:'lb',text:'공개 범위'}),vis),
@@ -1106,7 +1228,7 @@ $('sync').addEventListener('click',doSync);
 $('toggle-done').addEventListener('click',function(){showDone=!showDone;renderDone()});
 $('diorama').addEventListener('click',tapHero);
 $('bubble').addEventListener('click',function(e){bounce();sparkle(e.clientX?e.clientX-$('stage').getBoundingClientRect().left:179,40);nextBrief()});
-document.addEventListener('visibilitychange',function(){if(!document.hidden){render()}});
+document.addEventListener('visibilitychange',function(){if(!document.hidden){housekeep();render()}});
 
 $('view-todo').addEventListener('click',function(){setView('todo')});
 $('view-notes').addEventListener('click',function(){setView('notes')});
