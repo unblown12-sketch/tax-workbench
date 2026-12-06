@@ -144,17 +144,16 @@ img{max-width:100%}
 .card-media .ph{display:grid;place-items:center;width:100%;height:100%;font-size:38px;background:linear-gradient(135deg,var(--c),var(--c2))}
 .card-main{padding:11px 12px 11px 14px;flex:1;min-width:0}
 .c-name{font-size:15.5px;font-weight:800;line-height:1.3;display:flex;align-items:center;gap:6px;flex-wrap:wrap;letter-spacing:-.2px}
-.c-meta{font-size:12.5px;color:var(--muted);margin-top:2px}
-.c-why{font-size:13.5px;margin-top:5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.c-meta{font-size:12.5px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c-why{font-size:13.5px;margin-top:5px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
 .c-facts{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px;align-items:center}
 .fact{font-size:11.5px;font-weight:700;color:var(--chip-ink);background:var(--surface2);border-radius:8px;padding:2px 7px}
 .fact.strong{background:var(--accent-soft);color:var(--accent)}
 .card-actions{position:absolute;right:6px;top:6px;display:flex;gap:4px;align-items:center;z-index:2}
 .fav{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:20px;color:var(--muted);flex:none;background:rgba(255,255,255,.86)}
 .fav[aria-pressed="true"]{color:var(--heart)}
-.mapbtn{min-height:28px;padding:0 9px;border-radius:8px;display:inline-flex;align-items:center;gap:4px;
-  font-size:11.5px;font-weight:800;background:transparent;color:var(--naver);text-decoration:none;white-space:nowrap;
-  box-shadow:inset 0 0 0 1.5px currentColor;margin-left:auto}
+.mapbtn{min-height:30px;padding:0 8px;border-radius:9px;display:inline-flex;align-items:center;gap:3px;
+  font-size:11.5px;font-weight:700;background:var(--surface2);color:var(--muted);text-decoration:none;white-space:nowrap;margin-left:auto}
 .mapbtn.kakao{color:#8a7400;background:transparent}
 .list.mode-list .card{display:flex;align-items:flex-start}
 .list.mode-list .card-media{width:104px;height:104px;flex:none;margin:11px 0 11px 11px;border-radius:15px;overflow:hidden}
@@ -203,7 +202,7 @@ img{max-width:100%}
 .handle{position:absolute;left:0;right:0;top:0;height:40px;z-index:3;display:grid;place-items:center;touch-action:none}
 .handle span{width:44px;height:5px;border-radius:999px;background:rgba(255,255,255,.9);box-shadow:0 0 0 1px rgba(0,0,0,.1)}
 .handle:focus-visible{outline:none}
-.handle:focus-visible span{box-shadow:0 0 0 3px var(--accent)}
+.handle:focus-visible span{box-shadow:0 0 0 2px rgba(255,255,255,.7)}
 .sheet-scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 #sheetBody{display:flex;flex-direction:column}
 #sheetBody>*{flex:none}
@@ -212,6 +211,7 @@ img{max-width:100%}
 .gal-wrap{position:relative}
 /* 갤러리: 가로 스크롤 없이 한 장씩 (좌·우 탭으로 이동) */
 .gal{position:relative;aspect-ratio:4/3;background:var(--surface2);overflow:hidden}
+.gal::before{content:"";position:absolute;left:0;right:0;top:0;height:64px;background:linear-gradient(rgba(0,0,0,.42),transparent);z-index:1;pointer-events:none}
 .gal img{display:block;width:100%;height:100%;object-fit:cover;transition:opacity .15s}
 .gal img.fade{opacity:0}
 .gal-nav{position:absolute;top:0;bottom:0;width:34%;background:transparent;border:0;z-index:2}
@@ -228,7 +228,7 @@ img{max-width:100%}
 
 /* 시트 헤더 */
 .band{background:linear-gradient(135deg,var(--c),var(--c2));color:#241C18;padding:46px 12px 16px 16px;display:flex;gap:12px;align-items:flex-start}
-.band.plain{background:var(--surface);color:var(--text);padding:45px 12px 14px 16px;border-bottom:1px solid var(--line)}
+.band.plain{background:var(--surface);color:var(--text);padding:14px 12px 14px 16px;border-bottom:1px solid var(--line)}
 .band-emoji{font-size:38px;line-height:1;width:58px;height:58px;border-radius:17px;background:rgba(255,255,255,.6);display:grid;place-items:center;flex:none}
 .band-main{flex:1;min-width:0}
 .band h2{font-size:21px;font-weight:800;line-height:1.25;letter-spacing:-.4px}
@@ -271,8 +271,9 @@ img{max-width:100%}
 .src{list-style:none;padding:0;margin:0 0 8px}
 .src li{font-size:12.5px;color:var(--muted);padding:3px 0;line-height:1.45}
 .quick3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 16px;padding:12px 0 2px}
-.quick3 div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 6px;text-align:center;min-height:56px}
-.quick3 b{display:block;font-size:14px;font-weight:800;margin-top:2px;word-break:keep-all}
+.quick3 div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 6px;text-align:center;min-height:62px;display:flex;flex-direction:column;justify-content:center}
+.quick3 b{display:block;font-size:13.5px;font-weight:800;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.quick3 b.unk2{color:var(--muted);font-weight:700}
 .quick3 span{font-size:11px;color:var(--muted);font-weight:700}
 .visit-row{display:flex;align-items:center;gap:10px;padding:16px 16px 0}
 .visit-btn{min-height:42px;padding:0 15px;border-radius:999px;border:1.5px solid var(--accent);color:var(--accent);font-weight:800;font-size:13.5px}
@@ -328,28 +329,28 @@ img{max-width:100%}
     <h1 class="top-title">이담이랑 어디 갈까</h1>
     <p class="top-sub" id="todaySub">이담 15개월 · 청라 출발</p>
     <div class="wx" id="wxBox">
-      <div class="wx-main" id="wxMain"><b>토 12/12</b> 대체로 흐림 7°·1° · 비 0% &nbsp;·&nbsp; <b>일 12/13</b> 대체로 흐림 4°·-3° · 비 0%</div>
+      <div class="wx-main" id="wxMain">토 12/12 대체로 흐림 7° / 1° · 비 0%<br>일 12/13 대체로 흐림 4° / -3° · 비 0%</div>
       <span class="wx-tag" id="wxTag">12/7 예보</span>
     </div>
 
-        <div class="hero" data-open="hello-park" role="button" tabindex="0">
-      <div class="hero-media"><img src="img/hello-park/01.webp" width="960" height="720" alt="" decoding="async"><span class="sticker">이번 주말 1순위</span></div>
+        <div class="hero" data-open="bebefarm" role="button" tabindex="0">
+      <div class="hero-media"><img src="img/bebefarm/01.webp" width="960" height="720" alt="" decoding="async"><span class="sticker">이번 주말 1순위</span></div>
       <div class="hero-body">
-        <div class="hero-name">헬로파크 청라점<span class="badge part">부분확인</span></div>
-        <div class="hero-meta"><b>차 10분</b> · 청라 · 1시간 7,000원</div>
-        <div class="hero-why">볼풀·낮은 미끄럼틀·편백존, 초등 미만 전용이라 큰아이와 안 섞여요</div>
-        <div class="hero-foot"><span class="pill">☔ 비 와도 OK</span><span class="pill out">키즈카페</span></div>
+        <div class="hero-name">베베팜<span class="badge part">일부 미확인</span></div>
+        <div class="hero-meta"><b>차 13분</b> · 검단 · 3~4인 80,000원(주말)</div>
+        <div class="hero-why">못 걷는 아기용 프라이빗 텐트 + 텃밭·모래놀이·레일썰매</div>
+        <div class="hero-foot"><span class="pill">☔ 비 와도 OK</span><span class="pill out">차 13분</span></div>
       </div>
     </div>
     <p class="mini-note">비슷하게 가까운 대안</p>
-    <div class="mini-list">      <button class="mini" data-open="ddooddook" type="button">
-        <span class="tile" style="--c:#F6C7D8;--c2:#FBE3EC" aria-hidden="true">🧸</span>
-        <span class="m-body"><span class="m-name">뒤뚱뒤뚱 베이비카페</span><span class="m-meta">차 13분 · 청라 · 아기 1시간 9,000원</span></span>
+    <div class="mini-list">      <button class="mini" data-open="hello-park" type="button">
+        <img class="tile" src="img/hello-park/t.webp" width="42" height="42" alt="" decoding="async" loading="lazy">
+        <span class="m-body"><span class="m-name">헬로파크 청라점</span><span class="m-meta">차 10분 · 청라 · 1시간 7,000원</span></span>
         <span class="fav" aria-hidden="true" style="background:transparent">›</span>
       </button>
-      <button class="mini" data-open="bebefarm" type="button">
-        <span class="tile" style="--c:#BDE7F0;--c2:#DFF5FA" aria-hidden="true">🌱</span>
-        <span class="m-body"><span class="m-name">베베팜</span><span class="m-meta">차 13분 · 검단 · 3~4인 80,000원(주말)</span></span>
+      <button class="mini" data-open="ddooddook" type="button">
+        <span class="tile" style="--c:#F6C7D8;--c2:#FBE3EC" aria-hidden="true">🧸</span>
+        <span class="m-body"><span class="m-name">뒤뚱뒤뚱 베이비카페</span><span class="m-meta">차 13분 · 청라 · 아기 1시간 9,000원</span></span>
         <span class="fav" aria-hidden="true" style="background:transparent">›</span>
       </button></div>
 
@@ -383,21 +384,21 @@ img{max-width:100%}
     <div id="courses"></div>
 
     <div class="sec"><h2>전체 64곳</h2><small>마지막 확인 2026-12-06</small></div>
-    <div class="list mode-photo" id="previewList">      <article class="card" data-id="bebefarm" data-open="bebefarm" role="button" tabindex="0">
-        <div class="card-media"><img src="img/bebefarm/t.webp" width="192" height="192" alt="" decoding="async" loading="lazy"></div>
+    <div class="list mode-photo" id="previewList">      <article class="card" data-id="hello-park" data-open="hello-park" role="button" tabindex="0">
+        <div class="card-media"><img src="img/hello-park/t.webp" width="192" height="192" alt="" decoding="async" loading="lazy"></div>
         <div class="card-main">
-          <div class="c-name">베베팜</div>
-          <div class="c-meta">차 13분 · 검단 · 키즈카페</div>
-          <div class="c-why">못 걷는 아기용 프라이빗 텐트 + 텃밭·모래놀이·레일썰매</div>
-          <div class="c-facts"><span class="fact">3~4인 80,000원(주말)</span><a class="mapbtn" href="https://map.naver.com/p/entry/place/1159885778" aria-label="베베팜 네이버 지도로 열기">🗺 네이버</a><a class="mapbtn kakao" href="https://map.kakao.com/link/to/475410588" aria-label="베베팜 카카오 길찾기로 열기">🧭 카카오</a></div>
+          <div class="c-name">헬로파크 청라점</div>
+          <div class="c-meta">차 10분 · 청라 · 10시~21시</div>
+          <div class="c-why">볼풀·낮은 미끄럼틀·편백존, 초등 미만 전용이라 큰아이와 안 섞여요</div>
+          <div class="c-facts"><span class="fact">1시간 7,000원</span><a class="mapbtn" href="https://map.naver.com/p/entry/place/1055863390" aria-label="헬로파크 청라점 네이버 지도로 열기">🗺 네이버</a><a class="mapbtn kakao" href="https://map.kakao.com/link/to/1854334993" aria-label="헬로파크 청라점 카카오 길찾기로 열기">🧭 카카오</a></div>
         </div>
-        <div class="card-actions"><button class="fav" data-fav="bebefarm" aria-pressed="false" aria-label="베베팜 찜">♡</button></div>
+        <div class="card-actions"><button class="fav" data-fav="hello-park" aria-pressed="false" aria-label="헬로파크 청라점 찜">♡</button></div>
       </article>
       <article class="card" data-id="dodam" data-open="dodam" role="button" tabindex="0">
         <div class="card-media"><img src="img/dodam/t.webp" width="192" height="192" alt="" decoding="async" loading="lazy"></div>
         <div class="card-main">
           <div class="c-name">도담도담 장난감월드 연희점</div>
-          <div class="c-meta">차 11분 · 검암 · 장난감</div>
+          <div class="c-meta">차 11분 · 검암 · 10시~18:30</div>
           <div class="c-why">장난감 대여 + 실내 놀이, 회원카드 보유</div>
           <div class="c-facts"><span class="fact">회원제(모바일 회원카드 보유)</span><a class="mapbtn" href="https://map.naver.com/p/entry/place/1146995788" aria-label="도담도담 장난감월드 연희점 네이버 지도로 열기">🗺 네이버</a><a class="mapbtn kakao" href="https://map.kakao.com/link/to/65473773" aria-label="도담도담 장난감월드 연희점 카카오 길찾기로 열기">🧭 카카오</a></div>
         </div>
@@ -407,7 +408,7 @@ img{max-width:100%}
         <div class="card-media"><img src="img/starfield/t.webp" width="192" height="192" alt="" decoding="async" loading="lazy"></div>
         <div class="card-main">
           <div class="c-name">스타필드 고양 · 잇토피아</div>
-          <div class="c-meta">차 48분 · 고양 · 실내놀이·체험</div>
+          <div class="c-meta">차 48분 · 고양 · 10시~22시</div>
           <div class="c-why">푸드코트 옆 무료 유아 놀이공간 + 원더빌리지(24개월 미만 무료)</div>
           <div class="c-facts"><span class="fact">🪑 유아의자</span><span class="fact">입장 무료</span><a class="mapbtn" href="https://map.naver.com/p/entry/place/1122121790" aria-label="스타필드 고양 · 잇토피아 네이버 지도로 열기">🗺 네이버</a><a class="mapbtn kakao" href="https://map.kakao.com/link/to/627697814" aria-label="스타필드 고양 · 잇토피아 카카오 길찾기로 열기">🧭 카카오</a></div>
         </div>
@@ -417,7 +418,7 @@ img{max-width:100%}
         <div class="card-media"><span class="ph" style="--c:#F6C7D8;--c2:#FBE3EC" aria-hidden="true">🧸</span></div>
         <div class="card-main">
           <div class="c-name">뒤뚱뒤뚱 베이비카페</div>
-          <div class="c-meta">차 13분 · 청라 · 베이비카페</div>
+          <div class="c-meta">차 13분 · 청라 · 10시~19시</div>
           <div class="c-why">36개월 미만 전용, 바운서·점퍼루 등 영아 장난감 위주예요</div>
           <div class="c-facts"><span class="fact strong">🍽 한눈에 보기</span><span class="fact">아기 1시간 9,000원</span><a class="mapbtn" href="https://map.naver.com/p/entry/place/1763306116" aria-label="뒤뚱뒤뚱 베이비카페 네이버 지도로 열기">🗺 네이버</a><a class="mapbtn kakao" href="https://map.kakao.com/link/to/294395120" aria-label="뒤뚱뒤뚱 베이비카페 카카오 길찾기로 열기">🧭 카카오</a></div>
         </div>
@@ -440,7 +441,7 @@ img{max-width:100%}
 
     <div class="chips" id="findBar" role="toolbar" aria-label="빠른 조건">
       <button class="chip" id="indoorChip" data-toggle="indoor" aria-pressed="true">☔ 실내만</button>
-      <button class="chip" data-toggle="seat" aria-pressed="false">🍽 한눈에</button>
+      <button class="chip" data-toggle="seat" aria-pressed="false">🍽 먹으며 보기</button>
       <button class="chip" data-toggle="free" aria-pressed="false">무료</button>
       <button class="chip" data-toggle="parking" aria-pressed="false">주차</button>
       <button class="chip drop" data-panel="more" aria-expanded="false" aria-controls="panel-more" id="moreChip">⚙ 필터</button>
@@ -465,7 +466,7 @@ img{max-width:100%}
         <div class="card-media"><img src="img/hello-park/t.webp" width="192" height="192" alt="" decoding="async" loading="lazy"></div>
         <div class="card-main">
           <div class="c-name">헬로파크 청라점</div>
-          <div class="c-meta">차 10분 · 청라 · 키즈카페</div>
+          <div class="c-meta">차 10분 · 청라 · 10시~21시</div>
           <div class="c-why">볼풀·낮은 미끄럼틀·편백존, 초등 미만 전용이라 큰아이와 안 섞여요</div>
           <div class="c-facts"><span class="fact">1시간 7,000원</span><a class="mapbtn" href="https://map.naver.com/p/entry/place/1055863390" aria-label="헬로파크 청라점 네이버 지도로 열기">🗺 네이버</a><a class="mapbtn kakao" href="https://map.kakao.com/link/to/1854334993" aria-label="헬로파크 청라점 카카오 길찾기로 열기">🧭 카카오</a></div>
         </div>
@@ -475,7 +476,7 @@ img{max-width:100%}
         <div class="card-media"><span class="ph" style="--c:#F6C7D8;--c2:#FBE3EC" aria-hidden="true">🧸</span></div>
         <div class="card-main">
           <div class="c-name">뒤뚱뒤뚱 베이비카페</div>
-          <div class="c-meta">차 13분 · 청라 · 베이비카페</div>
+          <div class="c-meta">차 13분 · 청라 · 10시~19시</div>
           <div class="c-why">36개월 미만 전용, 바운서·점퍼루 등 영아 장난감 위주예요</div>
           <div class="c-facts"><span class="fact strong">🍽 한눈에 보기</span><span class="fact">아기 1시간 9,000원</span><a class="mapbtn" href="https://map.naver.com/p/entry/place/1763306116" aria-label="뒤뚱뒤뚱 베이비카페 네이버 지도로 열기">🗺 네이버</a><a class="mapbtn kakao" href="https://map.kakao.com/link/to/294395120" aria-label="뒤뚱뒤뚱 베이비카페 카카오 길찾기로 열기">🧭 카카오</a></div>
         </div>
@@ -485,7 +486,7 @@ img{max-width:100%}
         <div class="card-media"><img src="img/bebefarm/t.webp" width="192" height="192" alt="" decoding="async" loading="lazy"></div>
         <div class="card-main">
           <div class="c-name">베베팜</div>
-          <div class="c-meta">차 13분 · 검단 · 키즈카페</div>
+          <div class="c-meta">차 13분 · 검단 · 10시~18:30</div>
           <div class="c-why">못 걷는 아기용 프라이빗 텐트 + 텃밭·모래놀이·레일썰매</div>
           <div class="c-facts"><span class="fact">3~4인 80,000원(주말)</span><a class="mapbtn" href="https://map.naver.com/p/entry/place/1159885778" aria-label="베베팜 네이버 지도로 열기">🗺 네이버</a><a class="mapbtn kakao" href="https://map.kakao.com/link/to/475410588" aria-label="베베팜 카카오 길찾기로 열기">🧭 카카오</a></div>
         </div>
@@ -495,7 +496,7 @@ img{max-width:100%}
         <div class="card-media"><span class="ph" style="--c:#C4E7B8;--c2:#E3F5DA" aria-hidden="true">🌳</span></div>
         <div class="card-main">
           <div class="c-name">청라호수공원 환상의숲놀이터</div>
-          <div class="c-meta">차 16분 · 청라 · 공원·자연 · 🌤 야외</div>
+          <div class="c-meta">차 16분 · 청라 · 공원·자연</div>
           <div class="c-why">평탄한 무장애 데크라 유모차 산책이 편해요</div>
           <div class="c-facts"><span class="fact">무료</span><a class="mapbtn" href="https://map.naver.com/p/entry/place/33860742" aria-label="청라호수공원 환상의숲놀이터 네이버 지도로 열기">🗺 네이버</a><a class="mapbtn kakao" href="https://map.kakao.com/link/to/88775780" aria-label="청라호수공원 환상의숲놀이터 카카오 길찾기로 열기">🧭 카카오</a></div>
         </div>
@@ -505,7 +506,7 @@ img{max-width:100%}
         <div class="card-media"><span class="ph" style="--c:#F5DFA8;--c2:#FCEFC8" aria-hidden="true">🍚</span></div>
         <div class="card-main">
           <div class="c-name">봄이보리밥 청라점</div>
-          <div class="c-meta">차 10분 · 청라 · 식당</div>
+          <div class="c-meta">차 10분 · 청라 · 11시~21시</div>
           <div class="c-why">아기의자·유아식기·이유식 전자레인지 있는 한식집</div>
           <div class="c-facts"><span class="fact">🪑 유아의자</span><span class="fact">보리밥·나물 정식 메뉴(가격 미확인)</span><a class="mapbtn" href="https://map.naver.com/p/entry/place/1074980615" aria-label="봄이보리밥 청라점 네이버 지도로 열기">🗺 네이버</a><a class="mapbtn kakao" href="https://map.kakao.com/link/to/864089765" aria-label="봄이보리밥 청라점 카카오 길찾기로 열기">🧭 카카오</a></div>
         </div>
@@ -515,7 +516,7 @@ img{max-width:100%}
         <div class="card-media"><img src="img/dodam/t.webp" width="192" height="192" alt="" decoding="async" loading="lazy"></div>
         <div class="card-main">
           <div class="c-name">도담도담 장난감월드 연희점</div>
-          <div class="c-meta">차 11분 · 검암 · 장난감</div>
+          <div class="c-meta">차 11분 · 검암 · 10시~18:30</div>
           <div class="c-why">장난감 대여 + 실내 놀이, 회원카드 보유</div>
           <div class="c-facts"><span class="fact">회원제(모바일 회원카드 보유)</span><a class="mapbtn" href="https://map.naver.com/p/entry/place/1146995788" aria-label="도담도담 장난감월드 연희점 네이버 지도로 열기">🗺 네이버</a><a class="mapbtn kakao" href="https://map.kakao.com/link/to/65473773" aria-label="도담도담 장난감월드 연희점 카카오 길찾기로 열기">🧭 카카오</a></div>
         </div>
@@ -525,7 +526,7 @@ img{max-width:100%}
         <div class="card-media"><img src="img/starfield/t.webp" width="192" height="192" alt="" decoding="async" loading="lazy"></div>
         <div class="card-main">
           <div class="c-name">스타필드 고양 · 잇토피아</div>
-          <div class="c-meta">차 48분 · 고양 · 실내놀이·체험</div>
+          <div class="c-meta">차 48분 · 고양 · 10시~22시</div>
           <div class="c-why">푸드코트 옆 무료 유아 놀이공간 + 원더빌리지(24개월 미만 무료)</div>
           <div class="c-facts"><span class="fact">🪑 유아의자</span><span class="fact">입장 무료</span><a class="mapbtn" href="https://map.naver.com/p/entry/place/1122121790" aria-label="스타필드 고양 · 잇토피아 네이버 지도로 열기">🗺 네이버</a><a class="mapbtn kakao" href="https://map.kakao.com/link/to/627697814" aria-label="스타필드 고양 · 잇토피아 카카오 길찾기로 열기">🧭 카카오</a></div>
         </div>
@@ -535,7 +536,7 @@ img{max-width:100%}
         <div class="card-media"><span class="ph" style="--c:#F0CBA8;--c2:#FBE7D2" aria-hidden="true">☕</span></div>
         <div class="card-main">
           <div class="c-name">포지티브 스페이스 566</div>
-          <div class="c-meta">차 33분 · 김포 · 카페·키즈존</div>
+          <div class="c-meta">차 33분 · 김포 · 10시~22시</div>
           <div class="c-why">온돌 좌식에 3층 키즈존, 유모차로 편하게</div>
           <div class="c-facts"><span class="fact">입장 무료 · 회전목마 1회 3,000원</span><a class="mapbtn" href="https://map.naver.com/p/entry/place/1448850546" aria-label="포지티브 스페이스 566 네이버 지도로 열기">🗺 네이버</a><a class="mapbtn kakao" href="https://map.kakao.com/link/to/771419463" aria-label="포지티브 스페이스 566 카카오 길찾기로 열기">🧭 카카오</a></div>
         </div>
@@ -545,7 +546,7 @@ img{max-width:100%}
         <div class="card-media"><span class="ph" style="--c:#F0CBA8;--c2:#FBE7D2" aria-hidden="true">🥐</span></div>
         <div class="card-main">
           <div class="c-name">루트205</div>
-          <div class="c-meta">차 30분 · 마곡 · 카페·키즈존</div>
+          <div class="c-meta">차 30분 · 마곡 · 09시~22시</div>
           <div class="c-why">키즈존을 바 테이블이 둘러싸 커피 마시며 한눈에</div>
           <div class="c-facts"><span class="fact">입장 무료 · 커피·빵 구매</span><a class="mapbtn" href="https://map.naver.com/p/entry/place/1926479987" aria-label="루트205 네이버 지도로 열기">🗺 네이버</a><a class="mapbtn kakao" href="https://map.kakao.com/link/to/93367958" aria-label="루트205 카카오 길찾기로 열기">🧭 카카오</a></div>
         </div>
@@ -555,7 +556,7 @@ img{max-width:100%}
         <div class="card-media"><img src="img/goyang-museum/t.webp" width="192" height="192" alt="" decoding="async" loading="lazy"></div>
         <div class="card-main">
           <div class="c-name">고양어린이박물관</div>
-          <div class="c-meta">차 33분 · 고양 · 실내놀이·체험</div>
+          <div class="c-meta">차 33분 · 고양 · 10시~13:30</div>
           <div class="c-why">36개월 이하 전용 &#39;아기산책&#39; 있는 어린이박물관</div>
           <div class="c-facts"><span class="fact">1인 5,000원</span><a class="mapbtn" href="https://map.naver.com/p/entry/place/33997463" aria-label="고양어린이박물관 네이버 지도로 열기">🗺 네이버</a><a class="mapbtn kakao" href="https://map.kakao.com/link/to/27408630" aria-label="고양어린이박물관 카카오 길찾기로 열기">🧭 카카오</a></div>
         </div>
@@ -565,7 +566,7 @@ img{max-width:100%}
         <div class="card-media"><span class="ph" style="--c:#B2D8F2;--c2:#D8ECFB" aria-hidden="true">🐠</span></div>
         <div class="card-main">
           <div class="c-name">아쿠아플라넷 일산</div>
-          <div class="c-meta">차 40분 · 일산 · 아쿠아리움</div>
+          <div class="c-meta">차 40분 · 일산 · 10시~18시</div>
           <div class="c-why">수조가 낮아 눈높이 관람, 36개월 미만 무료</div>
           <div class="c-facts"><span class="fact">🪑 유아의자</span><span class="fact">정상가 35,000원(전 연령)</span><a class="mapbtn" href="https://map.naver.com/p/entry/place/34590112" aria-label="아쿠아플라넷 일산 네이버 지도로 열기">🗺 네이버</a><a class="mapbtn kakao" href="https://map.kakao.com/link/to/23738256" aria-label="아쿠아플라넷 일산 카카오 길찾기로 열기">🧭 카카오</a></div>
         </div>
@@ -575,7 +576,7 @@ img{max-width:100%}
         <div class="card-media"><span class="ph" style="--c:#F3C8B4;--c2:#FBE3D8" aria-hidden="true">🦖</span></div>
         <div class="card-main">
           <div class="c-name">프렌디노 공룡테마파크</div>
-          <div class="c-meta">차 39분 · 일산 · 실내놀이·체험</div>
+          <div class="c-meta">차 39분 · 일산 · 10시~20시</div>
           <div class="c-why">움직이는 공룡 모형·튜브썰매, 24개월 미만 2시간 1만원</div>
           <div class="c-facts"><span class="fact strong">🍽 한눈에 보기</span><span class="fact">24개월 미만 2시간 10,000원</span><a class="mapbtn" href="https://map.naver.com/p/entry/place/1798824580" aria-label="프렌디노 공룡테마파크 네이버 지도로 열기">🗺 네이버</a><a class="mapbtn kakao" href="https://map.kakao.com/link/to/1550438129" aria-label="프렌디노 공룡테마파크 카카오 길찾기로 열기">🧭 카카오</a></div>
         </div>
@@ -585,7 +586,7 @@ img{max-width:100%}
         <div class="card-media"><img src="img/playaqua/t.webp" width="192" height="192" alt="" decoding="async" loading="lazy"></div>
         <div class="card-main">
           <div class="c-name">플레이아쿠아리움 부천</div>
-          <div class="c-meta">차 39분 · 부천 · 아쿠아리움</div>
+          <div class="c-meta">차 39분 · 부천 · 10시~19시</div>
           <div class="c-why">터널 수족관·정글존 2시간 반 코스, 36개월 미만 무료</div>
           <div class="c-facts"><span class="fact">현장 성인 30,000원선</span><a class="mapbtn" href="https://map.naver.com/p/entry/place/1820740985" aria-label="플레이아쿠아리움 부천 네이버 지도로 열기">🗺 네이버</a><a class="mapbtn kakao" href="https://map.kakao.com/link/to/1104885585" aria-label="플레이아쿠아리움 부천 카카오 길찾기로 열기">🧭 카카오</a></div>
         </div>
@@ -595,7 +596,7 @@ img{max-width:100%}
         <div class="card-media"><span class="ph" style="--c:#F3C8B4;--c2:#FBE3D8" aria-hidden="true">🎳</span></div>
         <div class="card-main">
           <div class="c-name">볼베어파크 부천점</div>
-          <div class="c-meta">차 39분 · 부천 · 실내놀이·체험</div>
+          <div class="c-meta">차 39분 · 부천 · 11시~19시</div>
           <div class="c-why">대형 볼풀·볼링슬라이드, 영유아권 1만 2천원</div>
           <div class="c-facts"><span class="fact">12~24개월 12,000원</span><a class="mapbtn" href="https://map.naver.com/p/entry/place/1654560840" aria-label="볼베어파크 부천점 네이버 지도로 열기">🗺 네이버</a><a class="mapbtn kakao" href="https://map.kakao.com/link/to/1961220214" aria-label="볼베어파크 부천점 카카오 길찾기로 열기">🧭 카카오</a></div>
         </div>
@@ -605,7 +606,7 @@ img{max-width:100%}
         <div class="card-media"><img src="img/seaside/t.webp" width="192" height="192" alt="" decoding="async" loading="lazy"></div>
         <div class="card-main">
           <div class="c-name">영종 씨사이드파크</div>
-          <div class="c-meta">차 27분 · 영종 · 공원·자연 · 🌤 야외</div>
+          <div class="c-meta">차 27분 · 영종 · 09시~18시</div>
           <div class="c-why">바다 앞 평지 공원, 유모차 산책·돗자리 피크닉</div>
           <div class="c-facts"><span class="fact">무료(레일바이크 별도)</span><a class="mapbtn" href="https://map.naver.com/p/entry/place/196457850" aria-label="영종 씨사이드파크 네이버 지도로 열기">🗺 네이버</a><a class="mapbtn kakao" href="https://map.kakao.com/link/to/983601368" aria-label="영종 씨사이드파크 카카오 길찾기로 열기">🧭 카카오</a></div>
         </div>
@@ -615,7 +616,7 @@ img{max-width:100%}
         <div class="card-media"><span class="ph" style="--c:#C4E7B8;--c2:#E3F5DA" aria-hidden="true">💧</span></div>
         <div class="card-main">
           <div class="c-name">김포 금빛수로 · 라베니체</div>
-          <div class="c-meta">차 38분 · 김포 · 공원·자연 · 🌤 야외</div>
+          <div class="c-meta">차 38분 · 김포 · 공원·자연</div>
           <div class="c-why">평탄한 수변 데크 산책, 카페·식당 밀집</div>
           <div class="c-facts"><span class="fact">🪑 유아의자</span><span class="fact">무료</span><a class="mapbtn" href="https://map.naver.com/p/entry/place/1563611147" aria-label="김포 금빛수로 · 라베니체 네이버 지도로 열기">🗺 네이버</a><a class="mapbtn kakao" href="https://map.kakao.com/link/to/23583866" aria-label="김포 금빛수로 · 라베니체 카카오 길찾기로 열기">🧭 카카오</a></div>
         </div>
@@ -625,7 +626,7 @@ img{max-width:100%}
         <div class="card-media"><img src="img/bongblee-ruwon/t.webp" width="192" height="192" alt="" decoding="async" loading="lazy"></div>
         <div class="card-main">
           <div class="c-name">봉블리 루원시티점</div>
-          <div class="c-meta">차 18분 · 루원 · 베이비카페</div>
+          <div class="c-meta">차 18분 · 루원 · 10시~20시</div>
           <div class="c-why">36개월 미만 전용, 보호자석에서 한눈에 보는 베이비카페</div>
           <div class="c-facts"><span class="fact strong">🍽 한눈에 보기</span><span class="fact">2시간 14,000원</span><a class="mapbtn" href="https://map.naver.com/p/entry/place/1442135936" aria-label="봉블리 루원시티점 네이버 지도로 열기">🗺 네이버</a><a class="mapbtn kakao" href="https://map.kakao.com/link/to/125407424" aria-label="봉블리 루원시티점 카카오 길찾기로 열기">🧭 카카오</a></div>
         </div>
@@ -635,7 +636,7 @@ img{max-width:100%}
         <div class="card-media"><span class="ph" style="--c:#BDE7F0;--c2:#DFF5FA" aria-hidden="true">🎪</span></div>
         <div class="card-main">
           <div class="c-name">타이니어스 청라점</div>
-          <div class="c-meta">차 12분 · 청라 · 키즈카페</div>
+          <div class="c-meta">차 12분 · 청라 · 10:30~20시</div>
           <div class="c-why">24개월 이하 베이비존 분리 · 주차 5시간 무료</div>
           <div class="c-facts"><span class="fact">🪑 유아의자</span><span class="fact">24개월 미만 2시간 15,000원 + 보호자…</span><a class="mapbtn" href="https://map.naver.com/p/entry/place/1985462776" aria-label="타이니어스 청라점 네이버 지도로 열기">🗺 네이버</a><a class="mapbtn kakao" href="https://map.kakao.com/link/to/562608369" aria-label="타이니어스 청라점 카카오 길찾기로 열기">🧭 카카오</a></div>
         </div>
@@ -645,7 +646,7 @@ img{max-width:100%}
         <div class="card-media"><img src="img/wagle-cheongna/t.webp" width="192" height="192" alt="" decoding="async" loading="lazy"></div>
         <div class="card-main">
           <div class="c-name">와글아이 인천청라</div>
-          <div class="c-meta">차 4분 · 청라 · 키즈카페</div>
+          <div class="c-meta">차 4분 · 청라 · 10시~20시</div>
           <div class="c-why">대형 키즈카페 중 청라에서 가장 가까워요(차 4분)</div>
           <div class="c-facts"><span class="fact">1시간 13,000원·보호자</span><a class="mapbtn" href="https://map.naver.com/p/entry/place/1239226821" aria-label="와글아이 인천청라 네이버 지도로 열기">🗺 네이버</a><a class="mapbtn kakao" href="https://map.kakao.com/link/to/1093359771" aria-label="와글아이 인천청라 카카오 길찾기로 열기">🧭 카카오</a></div>
         </div>
@@ -655,7 +656,7 @@ img{max-width:100%}
         <div class="card-media"><img src="img/worldking-incheon/t.webp" width="192" height="192" alt="" decoding="async" loading="lazy"></div>
         <div class="card-main">
           <div class="c-name">월드킹 인천점</div>
-          <div class="c-meta">차 19분 · 신현 · 키즈카페</div>
+          <div class="c-meta">차 19분 · 신현 · 10시~20시</div>
           <div class="c-why">350평 대형 · 1시간권 2만 2천원대, 영아존 분리 없음</div>
           <div class="c-facts"><span class="fact">어린이 1시간 8,000원</span><a class="mapbtn" href="https://map.naver.com/p/entry/place/1785935585" aria-label="월드킹 인천점 네이버 지도로 열기">🗺 네이버</a><a class="mapbtn kakao" href="https://map.kakao.com/link/to/1660859589" aria-label="월드킹 인천점 카카오 길찾기로 열기">🧭 카카오</a></div>
         </div>
@@ -665,7 +666,7 @@ img{max-width:100%}
         <div class="card-media"><img src="img/adelban-wanjeong/t.webp" width="192" height="192" alt="" decoding="async" loading="lazy"></div>
         <div class="card-main">
           <div class="c-name">아델반플레이 완정역점</div>
-          <div class="c-meta">차 31분 · 검단 · 키즈카페</div>
+          <div class="c-meta">차 31분 · 검단 · 10:30~19시</div>
           <div class="c-why">0~7세 전용 · 완정역 도보 2~3분</div>
           <div class="c-facts"><span class="fact strong">🍽 한눈에 보기</span><span class="fact">2시간 15,000원</span><a class="mapbtn" href="https://map.naver.com/p/entry/place/1092392068" aria-label="아델반플레이 완정역점 네이버 지도로 열기">🗺 네이버</a><a class="mapbtn kakao" href="https://map.kakao.com/link/to/%EC%95%84%EB%8D%B8%EB%B0%98%ED%94%8C%EB%A0%88%EC%9D%B4%20%EC%99%84%EC%A0%95%EC%97%AD%EC%A0%90,37.5943603008047,126.672911287959" aria-label="아델반플레이 완정역점 카카오 길찾기로 열기">🧭 카카오</a></div>
         </div>
@@ -675,7 +676,7 @@ img{max-width:100%}
         <div class="card-media"><span class="ph" style="--c:#F5DFA8;--c2:#FCEFC8" aria-hidden="true">🍝</span></div>
         <div class="card-main">
           <div class="c-name">라라코스트 인천검단사거리점</div>
-          <div class="c-meta">차 29분 · 검단 · 식당</div>
+          <div class="c-meta">차 29분 · 검단 · 11:30~21:30</div>
           <div class="c-why">놀이방 있는 패밀리레스토랑 · 영아 전용 매트는 현장 확인</div>
           <div class="c-facts"><span class="fact strong">🍽 한눈에 보기</span><span class="fact">🪑 유아의자</span><span class="fact strong">영아 매트 현장 확인</span><span class="fact">파스타 7,500</span><a class="mapbtn" href="https://map.naver.com/p/entry/place/38654513" aria-label="라라코스트 인천검단사거리점 네이버 지도로 열기">🗺 네이버</a><a class="mapbtn kakao" href="https://map.kakao.com/link/to/348667613" aria-label="라라코스트 인천검단사거리점 카카오 길찾기로 열기">🧭 카카오</a></div>
         </div>
@@ -685,7 +686,7 @@ img{max-width:100%}
         <div class="card-media"><span class="ph" style="--c:#BDE7F0;--c2:#DFF5FA" aria-hidden="true">🌟</span></div>
         <div class="card-main">
           <div class="c-name">모넬로 키즈카페 검단신도시점</div>
-          <div class="c-meta">차 40분 · 검단 · 키즈카페</div>
+          <div class="c-meta">차 40분 · 검단 · 11시~20시</div>
           <div class="c-why">두 돌 이하 전용 영아 공간 분리 · 차 40분 경계</div>
           <div class="c-facts"><span class="fact">2시간 14,000원 + 보호자 4,000원×2</span><a class="mapbtn" href="https://map.naver.com/p/entry/place/1558864781" aria-label="모넬로 키즈카페 검단신도시점 네이버 지도로 열기">🗺 네이버</a><a class="mapbtn kakao" href="https://map.kakao.com/link/to/261571582" aria-label="모넬로 키즈카페 검단신도시점 카카오 길찾기로 열기">🧭 카카오</a></div>
         </div>
@@ -695,7 +696,7 @@ img{max-width:100%}
         <div class="card-media"><img src="img/kidsdakung2/t.webp" width="192" height="192" alt="" decoding="async" loading="lazy"></div>
         <div class="card-main">
           <div class="c-name">키즈다쿵2 인천검단점</div>
-          <div class="c-meta">차 40분 · 검단 · 키즈카페</div>
+          <div class="c-meta">차 40분 · 검단 · 10시~20시</div>
           <div class="c-why">유아 전용 구역 + 곳곳에 매트, 기차 운행</div>
           <div class="c-facts"><span class="fact">주말 어린이 2시간 18,000원 + 보호자 3…</span><a class="mapbtn" href="https://map.naver.com/p/entry/place/1344210447" aria-label="키즈다쿵2 인천검단점 네이버 지도로 열기">🗺 네이버</a><a class="mapbtn kakao" href="https://map.kakao.com/link/to/746391195" aria-label="키즈다쿵2 인천검단점 카카오 길찾기로 열기">🧭 카카오</a></div>
         </div>
@@ -705,7 +706,7 @@ img{max-width:100%}
         <div class="card-media"><span class="ph" style="--c:#D6E2A8;--c2:#EDF3CE" aria-hidden="true">🧸</span></div>
         <div class="card-main">
           <div class="c-name">아이사랑꿈터 서해구 4호점</div>
-          <div class="c-meta">차 7분 · 청라 · 공공놀이</div>
+          <div class="c-meta">차 7분 · 청라 · 10시~18시</div>
           <div class="c-why">2시간 1,000원 · 청라에서 가장 가까운 공공 놀이실(차 7분)</div>
           <div class="c-facts"><span class="fact">가정당 2시간 1,000원</span><a class="mapbtn" href="https://map.naver.com/p/entry/place/1525007866" aria-label="아이사랑꿈터 서해구 4호점 네이버 지도로 열기">🗺 네이버</a><a class="mapbtn kakao" href="https://map.kakao.com/link/to/2092003205" aria-label="아이사랑꿈터 서해구 4호점 카카오 길찾기로 열기">🧭 카카오</a></div>
         </div>
@@ -715,7 +716,7 @@ img{max-width:100%}
         <div class="card-media"><img src="img/dreamteo-seo7/t.webp" width="192" height="192" alt="" decoding="async" loading="lazy"></div>
         <div class="card-main">
           <div class="c-name">아이사랑꿈터 서해구 7호점(가정·루원)</div>
-          <div class="c-meta">차 21분 · 루원 · 공공놀이</div>
+          <div class="c-meta">차 21분 · 루원 · 10시~18시</div>
           <div class="c-why">2시간 1,000원 · 루원 아파트 커뮤니티센터 2층</div>
           <div class="c-facts"><span class="fact">가정당 2시간 1,000원</span><a class="mapbtn" href="https://map.naver.com/p/entry/place/2052636892" aria-label="아이사랑꿈터 서해구 7호점(가정·루원) 네이버 지도로 열기">🗺 네이버</a><a class="mapbtn kakao" href="https://map.kakao.com/link/to/1176407014" aria-label="아이사랑꿈터 서해구 7호점(가정·루원) 카카오 길찾기로 열기">🧭 카카오</a></div>
         </div>
@@ -725,7 +726,7 @@ img{max-width:100%}
         <div class="card-media"><img src="img/dreamteo-seo2/t.webp" width="192" height="192" alt="" decoding="async" loading="lazy"></div>
         <div class="card-main">
           <div class="c-name">아이사랑꿈터 서해구 2호점(검암)</div>
-          <div class="c-meta">차 26분 · 검암 · 공공놀이</div>
+          <div class="c-meta">차 26분 · 검암 · 10시~18시</div>
           <div class="c-why">2시간 1,000원 · 영아 장난감 따로, 검암도서관과 차 3분</div>
           <div class="c-facts"><span class="fact">가정당 2시간 1,000원</span><a class="mapbtn" href="https://map.naver.com/p/entry/place/1603296834" aria-label="아이사랑꿈터 서해구 2호점(검암) 네이버 지도로 열기">🗺 네이버</a><a class="mapbtn kakao" href="https://map.kakao.com/link/to/1315637820" aria-label="아이사랑꿈터 서해구 2호점(검암) 카카오 길찾기로 열기">🧭 카카오</a></div>
         </div>
@@ -735,7 +736,7 @@ img{max-width:100%}
         <div class="card-media"><span class="ph" style="--c:#D6E2A8;--c2:#EDF3CE" aria-hidden="true">🧸</span></div>
         <div class="card-main">
           <div class="c-name">아이사랑꿈터 서해구 6호점(연희)</div>
-          <div class="c-meta">차 22분 · 연희 · 공공놀이</div>
+          <div class="c-meta">차 22분 · 연희 · 10시~18시</div>
           <div class="c-why">2시간 1,000원 · 서해구에서 넓은 편인 공공 놀이실</div>
           <div class="c-facts"><span class="fact">가정당 2시간 1,000원</span><a class="mapbtn" href="https://map.naver.com/p/entry/place/1829763900" aria-label="아이사랑꿈터 서해구 6호점(연희) 네이버 지도로 열기">🗺 네이버</a><a class="mapbtn kakao" href="https://map.kakao.com/link/to/1592686674" aria-label="아이사랑꿈터 서해구 6호점(연희) 카카오 길찾기로 열기">🧭 카카오</a></div>
         </div>
@@ -745,7 +746,7 @@ img{max-width:100%}
         <div class="card-media"><span class="ph" style="--c:#D6E2A8;--c2:#EDF3CE" aria-hidden="true">🧸</span></div>
         <div class="card-main">
           <div class="c-name">아이사랑꿈터 검단구 1호점(당하)</div>
-          <div class="c-meta">차 34분 · 당하 · 공공놀이</div>
+          <div class="c-meta">차 34분 · 당하 · 10시~18시</div>
           <div class="c-why">2시간 1,000원 · 단지 안 공공 놀이실, 오감놀이 중심</div>
           <div class="c-facts"><span class="fact">가정당 2시간 1,000원</span><a class="mapbtn" href="https://map.naver.com/p/entry/place/1084990470" aria-label="아이사랑꿈터 검단구 1호점(당하) 네이버 지도로 열기">🗺 네이버</a><a class="mapbtn kakao" href="https://map.kakao.com/link/to/586814764" aria-label="아이사랑꿈터 검단구 1호점(당하) 카카오 길찾기로 열기">🧭 카카오</a></div>
         </div>
@@ -755,7 +756,7 @@ img{max-width:100%}
         <div class="card-media"><img src="img/dreamteo-yeongjong3/t.webp" width="192" height="192" alt="" decoding="async" loading="lazy"></div>
         <div class="card-main">
           <div class="c-name">아이사랑꿈터 중구 3호점(영종하늘도시)</div>
-          <div class="c-meta">차 20분 · 영종 · 공공놀이</div>
+          <div class="c-meta">차 20분 · 영종 · 10시~18시</div>
           <div class="c-why">2시간 1,000원 · 영종하늘도시 유일 공공 놀이실</div>
           <div class="c-facts"><span class="fact">가정당 2시간 1,000원</span><a class="mapbtn" href="https://map.naver.com/p/entry/place/1593531373" aria-label="아이사랑꿈터 중구 3호점(영종하늘도시) 네이버 지도로 열기">🗺 네이버</a><a class="mapbtn kakao" href="https://map.kakao.com/link/to/771112645" aria-label="아이사랑꿈터 중구 3호점(영종하늘도시) 카카오 길찾기로 열기">🧭 카카오</a></div>
         </div>
@@ -765,7 +766,7 @@ img{max-width:100%}
         <div class="card-media"><span class="ph" style="--c:#CDD9C0;--c2:#E8EEDF" aria-hidden="true">📚</span></div>
         <div class="card-main">
           <div class="c-name">청라국제도서관 유아자료실</div>
-          <div class="c-meta">차 16분 · 청라 · 도서관</div>
+          <div class="c-meta">차 16분 · 청라 · 09시~22시</div>
           <div class="c-why">무료 · 유아자료실에 낮은 서가와 바닥 열람 공간</div>
           <div class="c-facts"><span class="fact">무료</span><a class="mapbtn" href="https://map.naver.com/p/entry/place/38327828" aria-label="청라국제도서관 유아자료실 네이버 지도로 열기">🗺 네이버</a><a class="mapbtn kakao" href="https://map.kakao.com/link/to/26609831" aria-label="청라국제도서관 유아자료실 카카오 길찾기로 열기">🧭 카카오</a></div>
         </div>
@@ -775,7 +776,7 @@ img{max-width:100%}
         <div class="card-media"><span class="ph" style="--c:#CDD9C0;--c2:#E8EEDF" aria-hidden="true">📖</span></div>
         <div class="card-main">
           <div class="c-name">검암도서관 유아자료실</div>
-          <div class="c-meta">차 26분 · 검암 · 도서관</div>
+          <div class="c-meta">차 26분 · 검암 · 09시~21시</div>
           <div class="c-why">무료 · 검암 꿈터와 차 3분, 도서관→놀이실 코스</div>
           <div class="c-facts"><span class="fact">무료</span><a class="mapbtn" href="https://map.naver.com/p/entry/place/36929607" aria-label="검암도서관 유아자료실 네이버 지도로 열기">🗺 네이버</a><a class="mapbtn kakao" href="https://map.kakao.com/link/to/2071423906" aria-label="검암도서관 유아자료실 카카오 길찾기로 열기">🧭 카카오</a></div>
         </div>
@@ -785,7 +786,7 @@ img{max-width:100%}
         <div class="card-media"><img src="img/mow-baby/t.webp" width="192" height="192" alt="" decoding="async" loading="lazy"></div>
         <div class="card-main">
           <div class="c-name">국립세계문자박물관 &#39;아장아장 놀이터&#39;</div>
-          <div class="c-meta">차 39분 · 송도 · 박물관·전시</div>
+          <div class="c-meta">차 39분 · 송도 · 10시~18시</div>
           <div class="c-why">36개월 미만 전용 &#39;아장아장 놀이터&#39; 무료</div>
           <div class="c-facts"><span class="fact">무료</span><a class="mapbtn" href="https://map.naver.com/p/entry/place/37162865" aria-label="국립세계문자박물관 &#39;아장아장 놀이터&#39; 네이버 지도로 열기">🗺 네이버</a><a class="mapbtn kakao" href="https://map.kakao.com/link/to/852023884" aria-label="국립세계문자박물관 &#39;아장아장 놀이터&#39; 카카오 길찾기로 열기">🧭 카카오</a></div>
         </div>
@@ -795,7 +796,7 @@ img{max-width:100%}
         <div class="card-media"><span class="ph" style="--c:#C6CBF0;--c2:#E4E7FA" aria-hidden="true">🦋</span></div>
         <div class="card-main">
           <div class="c-name">국립생물자원관(생생채움 전시관)</div>
-          <div class="c-meta">차 15분 · 경서 · 박물관·전시</div>
+          <div class="c-meta">차 15분 · 경서 · 09:30~17:30</div>
           <div class="c-why">무료 · 유모차 대여, 유아휴게실 2곳</div>
           <div class="c-facts"><span class="fact">무료</span><a class="mapbtn" href="https://map.naver.com/p/entry/place/12338771" aria-label="국립생물자원관(생생채움 전시관) 네이버 지도로 열기">🗺 네이버</a><a class="mapbtn kakao" href="https://map.kakao.com/link/to/17575517" aria-label="국립생물자원관(생생채움 전시관) 카카오 길찾기로 열기">🧭 카카오</a></div>
         </div>
@@ -805,7 +806,7 @@ img{max-width:100%}
         <div class="card-media"><img src="img/komacon/t.webp" width="192" height="192" alt="" decoding="async" loading="lazy"></div>
         <div class="card-main">
           <div class="c-name">한국만화박물관</div>
-          <div class="c-meta">차 36분 · 부천 · 박물관·전시</div>
+          <div class="c-meta">차 36분 · 부천 · 10시~18시</div>
           <div class="c-why">36개월 미만 무료 · 비 오는 날 실내 반나절</div>
           <div class="c-facts"><span class="fact">성인 5,000원×2 = 10,000원</span><a class="mapbtn" href="https://map.naver.com/p/entry/place/11620669" aria-label="한국만화박물관 네이버 지도로 열기">🗺 네이버</a><a class="mapbtn kakao" href="https://map.kakao.com/link/to/11356267" aria-label="한국만화박물관 카카오 길찾기로 열기">🧭 카카오</a></div>
         </div>
@@ -815,7 +816,7 @@ img{max-width:100%}
         <div class="card-media"><span class="ph" style="--c:#F3C8B4;--c2:#FBE3D8" aria-hidden="true">🦊</span></div>
         <div class="card-main">
           <div class="c-name">쥬라리움 청라점</div>
-          <div class="c-meta">차 5분 · 청라 · 실내놀이·체험</div>
+          <div class="c-meta">차 5분 · 청라 · 10:30~19시</div>
           <div class="c-why">실내 동물원+키즈카페, 18개월 미만 무료</div>
           <div class="c-facts"><span class="fact">주말 2시간 대인 14,900원·소인 19,90…</span><a class="mapbtn" href="https://map.naver.com/p/entry/place/1724080652" aria-label="쥬라리움 청라점 네이버 지도로 열기">🗺 네이버</a><a class="mapbtn kakao" href="https://map.kakao.com/link/to/469969511" aria-label="쥬라리움 청라점 카카오 길찾기로 열기">🧭 카카오</a></div>
         </div>
@@ -825,7 +826,7 @@ img{max-width:100%}
         <div class="card-media"><span class="ph" style="--c:#BDE7F0;--c2:#DFF5FA" aria-hidden="true">🦕</span></div>
         <div class="card-main">
           <div class="c-name">고고다이노 키즈카페 청라점</div>
-          <div class="c-meta">차 6분 · 청라 · 키즈카페</div>
+          <div class="c-meta">차 6분 · 청라 · 10시~20시</div>
           <div class="c-why">공룡 테마, 유아 전용 볼풀존 분리</div>
           <div class="c-facts"><span class="fact">🪑 유아의자</span><span class="fact">어린이 2시간 주말 20,000원·평일 18,0…</span><a class="mapbtn" href="https://map.naver.com/p/entry/place/1733214333" aria-label="고고다이노 키즈카페 청라점 네이버 지도로 열기">🗺 네이버</a><a class="mapbtn kakao" href="https://map.kakao.com/link/to/723194573" aria-label="고고다이노 키즈카페 청라점 카카오 길찾기로 열기">🧭 카카오</a></div>
         </div>
@@ -835,7 +836,7 @@ img{max-width:100%}
         <div class="card-media"><span class="ph" style="--c:#CDD9C0;--c2:#E8EEDF" aria-hidden="true">📚</span></div>
         <div class="card-main">
           <div class="c-name">청라호수도서관 유아방</div>
-          <div class="c-meta">차 6분 · 청라 · 도서관</div>
+          <div class="c-meta">차 6분 · 청라 · 09시~18시</div>
           <div class="c-why">청라호수공원 옆 도서관 유아방, 무료</div>
           <div class="c-facts"><span class="fact">무료</span><a class="mapbtn" href="https://map.naver.com/p/entry/place/38322533" aria-label="청라호수도서관 유아방 네이버 지도로 열기">🗺 네이버</a><a class="mapbtn kakao" href="https://map.kakao.com/link/to/%EC%B2%AD%EB%9D%BC%ED%98%B8%EC%88%98%EB%8F%84%EC%84%9C%EA%B4%80%20%EC%9C%A0%EC%95%84%EB%B0%A9,37.53035,126.63625" aria-label="청라호수도서관 유아방 카카오 길찾기로 열기">🧭 카카오</a></div>
         </div>
@@ -845,7 +846,7 @@ img{max-width:100%}
         <div class="card-media"><img src="img/naughty-child/t.webp" width="192" height="192" alt="" decoding="async" loading="lazy"></div>
         <div class="card-main">
           <div class="c-name">너티차일드 청라점</div>
-          <div class="c-meta">차 9분 · 청라 · 키즈카페</div>
+          <div class="c-meta">차 9분 · 청라 · 10:30~20:30</div>
           <div class="c-why">지하 전체가 놀이터, 0~3세 영유아존+수유실</div>
           <div class="c-facts"><span class="fact strong">🍽 한눈에 보기</span><span class="fact">2시간 소인 20,000원·대인 8,000원</span><a class="mapbtn" href="https://map.naver.com/p/entry/place/1251102754" aria-label="너티차일드 청라점 네이버 지도로 열기">🗺 네이버</a><a class="mapbtn kakao" href="https://map.kakao.com/link/to/972623533" aria-label="너티차일드 청라점 카카오 길찾기로 열기">🧭 카카오</a></div>
         </div>
@@ -855,7 +856,7 @@ img{max-width:100%}
         <div class="card-media"><span class="ph" style="--c:#F3C8B4;--c2:#FBE3D8" aria-hidden="true">🐰</span></div>
         <div class="card-main">
           <div class="c-name">꽁지 청라점(실내 동물카페)</div>
-          <div class="c-meta">차 10분 · 청라 · 실내놀이·체험</div>
+          <div class="c-meta">차 10분 · 청라 · 11시~19시</div>
           <div class="c-why">토끼·미어캣 먹이 주는 실내 동물카페, 2시간 9천원</div>
           <div class="c-facts"><span class="fact">2시간 대인 7,000원·소인 9,000원</span><a class="mapbtn" href="https://map.naver.com/p/search/%EA%BD%81%EC%A7%80%20%EC%B2%AD%EB%9D%BC%EC%A0%90%28%EC%8B%A4%EB%82%B4%20%EB%8F%99%EB%AC%BC%EC%B9%B4%ED%8E%98%29?c=126.62587,37.5219,17" aria-label="꽁지 청라점(실내 동물카페) 네이버 검색로 열기">🗺 네이버</a><a class="mapbtn kakao" href="https://map.kakao.com/link/to/129638870" aria-label="꽁지 청라점(실내 동물카페) 카카오 길찾기로 열기">🧭 카카오</a></div>
         </div>
@@ -865,7 +866,7 @@ img{max-width:100%}
         <div class="card-media"><img src="img/dreamteo-gyeyang5/t.webp" width="192" height="192" alt="" decoding="async" loading="lazy"></div>
         <div class="card-main">
           <div class="c-name">아이사랑꿈터 계양구 5호점</div>
-          <div class="c-meta">차 18분 · 계양 효성 · 공공놀이</div>
+          <div class="c-meta">차 18분 · 계양 효성 · 10시~18시</div>
           <div class="c-why">2시간 1,000원 공공 놀이실, 토요일만 운영</div>
           <div class="c-facts"><span class="fact">가정당 2시간 1,000원(현장 결제)</span><a class="mapbtn" href="https://map.naver.com/p/entry/place/1346239749" aria-label="아이사랑꿈터 계양구 5호점 네이버 지도로 열기">🗺 네이버</a><a class="mapbtn kakao" href="https://map.kakao.com/link/to/419399601" aria-label="아이사랑꿈터 계양구 5호점 카카오 길찾기로 열기">🧭 카카오</a></div>
         </div>
@@ -875,7 +876,7 @@ img{max-width:100%}
         <div class="card-media"><span class="ph" style="--c:#BDE7F0;--c2:#DFF5FA" aria-hidden="true">🎈</span></div>
         <div class="card-main">
           <div class="c-name">스카이방방 영종하늘도시점</div>
-          <div class="c-meta">차 19분 · 영종 · 키즈카페</div>
+          <div class="c-meta">차 19분 · 영종 · 10시~20시</div>
           <div class="c-why">12개월부터, 1시간 6천원·3시간 1만2천원</div>
           <div class="c-facts"><span class="fact">🪑 유아의자</span><span class="fact">1시간 6,000원(10분당 1,000원 추가)</span><a class="mapbtn" href="https://map.naver.com/p/entry/place/904186123" aria-label="스카이방방 영종하늘도시점 네이버 지도로 열기">🗺 네이버</a><a class="mapbtn kakao" href="https://map.kakao.com/link/to/1227345257" aria-label="스카이방방 영종하늘도시점 카카오 길찾기로 열기">🧭 카카오</a></div>
         </div>
@@ -885,7 +886,7 @@ img{max-width:100%}
         <div class="card-media"><span class="ph" style="--c:#F3C8B4;--c2:#FBE3D8" aria-hidden="true">🧩</span></div>
         <div class="card-main">
           <div class="c-name">가재울꿈어린이도서관 놀이마루</div>
-          <div class="c-meta">차 19분 · 서해구 가좌 · 실내놀이·체험</div>
+          <div class="c-meta">차 19분 · 서해구 가좌 · 09시~17시</div>
           <div class="c-why">도서관 1층 무료 공공 키즈카페, 영아 감각놀이</div>
           <div class="c-facts"><span class="fact">무료(사전예약)</span><a class="mapbtn" href="https://map.naver.com/p/entry/place/1954227764" aria-label="가재울꿈어린이도서관 놀이마루 네이버 지도로 열기">🗺 네이버</a><a class="mapbtn kakao" href="https://map.kakao.com/link/to/798571893" aria-label="가재울꿈어린이도서관 놀이마루 카카오 길찾기로 열기">🧭 카카오</a></div>
         </div>
@@ -895,7 +896,7 @@ img{max-width:100%}
         <div class="card-media"><span class="ph" style="--c:#BDE7F0;--c2:#DFF5FA" aria-hidden="true">👑</span></div>
         <div class="card-main">
           <div class="c-name">월드킹 인천계양점</div>
-          <div class="c-meta">차 21분 · 계양 · 키즈카페</div>
+          <div class="c-meta">차 21분 · 계양 · 10시~20시</div>
           <div class="c-why">5세 이하 전용 트램펄린·볼풀, 베이비존 분리</div>
           <div class="c-facts"><span class="fact">🪑 유아의자</span><span class="fact">1시간 9,000원·2시간 15,000원</span><a class="mapbtn" href="https://map.naver.com/p/entry/place/1106399373" aria-label="월드킹 인천계양점 네이버 지도로 열기">🗺 네이버</a><a class="mapbtn kakao" href="https://map.kakao.com/link/to/423039803" aria-label="월드킹 인천계양점 카카오 길찾기로 열기">🧭 카카오</a></div>
         </div>
@@ -905,7 +906,7 @@ img{max-width:100%}
         <div class="card-media"><span class="ph" style="--c:#F5DFA8;--c2:#FCEFC8" aria-hidden="true">🍲</span></div>
         <div class="card-main">
           <div class="c-name">이바돔 외식패밀리 검단점</div>
-          <div class="c-meta">차 22분 · 검단 · 식당</div>
+          <div class="c-meta">차 22분 · 검단 · 11시~22시</div>
           <div class="c-why">매장 안 대형 키즈랜드, 감자탕이라 아기와 먹기 편해요</div>
           <div class="c-facts"><span class="fact">🪑 유아의자</span><span class="fact">감자탕 소 33,000원(3~4인)</span><a class="mapbtn" href="https://map.naver.com/p/entry/place/38350199" aria-label="이바돔 외식패밀리 검단점 네이버 지도로 열기">🗺 네이버</a><a class="mapbtn kakao" href="https://map.kakao.com/link/to/837102061" aria-label="이바돔 외식패밀리 검단점 카카오 길찾기로 열기">🧭 카카오</a></div>
         </div>
@@ -915,7 +916,7 @@ img{max-width:100%}
         <div class="card-media"><img src="img/ic-children-science/t.webp" width="192" height="192" alt="" decoding="async" loading="lazy"></div>
         <div class="card-main">
           <div class="c-name">인천어린이과학관</div>
-          <div class="c-meta">차 23분 · 계양 · 실내놀이·체험</div>
+          <div class="c-meta">차 23분 · 계양 · 09시~18시</div>
           <div class="c-why">2층 무지개마을 영유아 전용, 6세 이하 무료</div>
           <div class="c-facts"><span class="fact">상설전시 성인 4,000원·어린이 2,000원…</span><a class="mapbtn" href="https://map.naver.com/p/entry/place/19545719" aria-label="인천어린이과학관 네이버 지도로 열기">🗺 네이버</a><a class="mapbtn kakao" href="https://map.kakao.com/link/to/13032678" aria-label="인천어린이과학관 카카오 길찾기로 열기">🧭 카카오</a></div>
         </div>
@@ -925,7 +926,7 @@ img{max-width:100%}
         <div class="card-media"><span class="ph" style="--c:#CDD9C0;--c2:#E8EEDF" aria-hidden="true">📖</span></div>
         <div class="card-main">
           <div class="c-name">마전도서관 어린이자료실</div>
-          <div class="c-meta">차 23분 · 검단 · 도서관</div>
+          <div class="c-meta">차 23분 · 검단 · 09시~18시</div>
           <div class="c-why">검단 시립도서관 어린이자료실, 주차 편해요</div>
           <div class="c-facts"><span class="fact">무료</span><a class="mapbtn" href="https://map.naver.com/p/entry/place/1686755189" aria-label="마전도서관 어린이자료실 네이버 지도로 열기">🗺 네이버</a><a class="mapbtn kakao" href="https://map.kakao.com/link/to/1975380770" aria-label="마전도서관 어린이자료실 카카오 길찾기로 열기">🧭 카카오</a></div>
         </div>
@@ -935,7 +936,7 @@ img{max-width:100%}
         <div class="card-media"><span class="ph" style="--c:#F3C8B4;--c2:#FBE3D8" aria-hidden="true">🎠</span></div>
         <div class="card-main">
           <div class="c-name">현대프리미엄아울렛 김포 · 타워존 놀이터</div>
-          <div class="c-meta">차 24분 · 김포 고촌 · 실내놀이·체험</div>
+          <div class="c-meta">차 24분 · 김포 고촌 · 10:30~21시</div>
           <div class="c-why">타워존 무료 실내놀이터+회전목마 2천원</div>
           <div class="c-facts"><span class="fact">🪑 유아의자</span><span class="fact">입장 무료</span><a class="mapbtn" href="https://map.naver.com/p/entry/place/33703856" aria-label="현대프리미엄아울렛 김포 · 타워존 놀이터 네이버 지도로 열기">🗺 네이버</a><a class="mapbtn kakao" href="https://map.kakao.com/link/to/22484033" aria-label="현대프리미엄아울렛 김포 · 타워존 놀이터 카카오 길찾기로 열기">🧭 카카오</a></div>
         </div>
@@ -945,7 +946,7 @@ img{max-width:100%}
         <div class="card-media"><span class="ph" style="--c:#F3C8B4;--c2:#FBE3D8" aria-hidden="true">🧪</span></div>
         <div class="card-main">
           <div class="c-name">인천학생과학관</div>
-          <div class="c-meta">차 25분 · 영종 · 실내놀이·체험</div>
+          <div class="c-meta">차 25분 · 영종 · 10시~17시</div>
           <div class="c-why">무료 과학관, 1층 꿈돌이관 놀이형 체험·유모차 대여</div>
           <div class="c-facts"><span class="fact">무료</span><a class="mapbtn" href="https://map.naver.com/p/entry/place/19801527" aria-label="인천학생과학관 네이버 지도로 열기">🗺 네이버</a><a class="mapbtn kakao" href="https://map.kakao.com/link/to/17807118" aria-label="인천학생과학관 카카오 길찾기로 열기">🧭 카카오</a></div>
         </div>
@@ -955,7 +956,7 @@ img{max-width:100%}
         <div class="card-media"><span class="ph" style="--c:#F0CBA8;--c2:#FBE7D2" aria-hidden="true">🌿</span></div>
         <div class="card-main">
           <div class="c-name">포레리움</div>
-          <div class="c-meta">차 26분 · 김포 양촌 · 카페·키즈존</div>
+          <div class="c-meta">차 26분 · 김포 양촌 · 10시~21시</div>
           <div class="c-why">카페 별관 볼풀장(좌석당 5천원)+루프탑 미로정원</div>
           <div class="c-facts"><span class="fact">🪑 유아의자</span><span class="fact">볼풀장 좌석당 5,000원(1석 4인까지)</span><a class="mapbtn" href="https://map.naver.com/p/entry/place/1680246639" aria-label="포레리움 네이버 지도로 열기">🗺 네이버</a><a class="mapbtn kakao" href="https://map.kakao.com/link/to/1942886979" aria-label="포레리움 카카오 길찾기로 열기">🧭 카카오</a></div>
         </div>
@@ -965,7 +966,7 @@ img{max-width:100%}
         <div class="card-media"><span class="ph" style="--c:#BDE7F0;--c2:#DFF5FA" aria-hidden="true">🎪</span></div>
         <div class="card-main">
           <div class="c-name">플레이월드 부천점</div>
-          <div class="c-meta">차 27분 · 부천 · 키즈카페</div>
+          <div class="c-meta">차 27분 · 부천 · 10:30~20시</div>
           <div class="c-why">종일권 대형 키즈카페, 3시 이후 할인권</div>
           <div class="c-facts"><span class="fact">🪑 유아의자</span><span class="fact">주말 어린이 종일 28,000원·3시 이후 25…</span><a class="mapbtn" href="https://map.naver.com/p/entry/place/1659783452" aria-label="플레이월드 부천점 네이버 지도로 열기">🗺 네이버</a><a class="mapbtn kakao" href="https://map.kakao.com/link/to/167991198" aria-label="플레이월드 부천점 카카오 길찾기로 열기">🧭 카카오</a></div>
         </div>
@@ -975,7 +976,7 @@ img{max-width:100%}
         <div class="card-media"><span class="ph" style="--c:#F3C8B4;--c2:#FBE3D8" aria-hidden="true">🛍️</span></div>
         <div class="card-main">
           <div class="c-name">롯데몰 김포공항 · 플레이스케이프 키즈놀이터</div>
-          <div class="c-meta">차 27분 · 마곡·김포공항 · 실내놀이·체험</div>
+          <div class="c-meta">차 27분 · 마곡·김포공항 · 10:30~22시</div>
           <div class="c-why">GF층 무료 실내놀이터(12개월~4세), 유아휴게실 3곳</div>
           <div class="c-facts"><span class="fact strong">🍽 한눈에 보기</span><span class="fact">🪑 유아의자</span><span class="fact">키즈놀이터 무료</span><a class="mapbtn" href="https://map.naver.com/p/entry/place/36729805" aria-label="롯데몰 김포공항 · 플레이스케이프 키즈놀이터 네이버 지도로 열기">🗺 네이버</a><a class="mapbtn kakao" href="https://map.kakao.com/link/to/712169945" aria-label="롯데몰 김포공항 · 플레이스케이프 키즈놀이터 카카오 길찾기로 열기">🧭 카카오</a></div>
         </div>
@@ -985,7 +986,7 @@ img{max-width:100%}
         <div class="card-media"><span class="ph" style="--c:#CDD9C0;--c2:#E8EEDF" aria-hidden="true">📕</span></div>
         <div class="card-main">
           <div class="c-name">부평기적의도서관</div>
-          <div class="c-meta">차 28분 · 부평 · 도서관</div>
+          <div class="c-meta">차 28분 · 부평 · 09시~18시</div>
           <div class="c-why">어린이 중심 설계 도서관, 엄마랑 아가랑 코너</div>
           <div class="c-facts"><span class="fact">무료</span><a class="mapbtn" href="https://map.naver.com/p/entry/place/16556306" aria-label="부평기적의도서관 네이버 지도로 열기">🗺 네이버</a><a class="mapbtn kakao" href="https://map.kakao.com/link/to/8406540" aria-label="부평기적의도서관 카카오 길찾기로 열기">🧭 카카오</a></div>
         </div>
@@ -995,7 +996,7 @@ img{max-width:100%}
         <div class="card-media"><span class="ph" style="--c:#F3C8B4;--c2:#FBE3D8" aria-hidden="true">✈️</span></div>
         <div class="card-main">
           <div class="c-name">국립항공박물관(항공배움놀이터)</div>
-          <div class="c-meta">차 30분 · 마곡·김포공항 · 실내놀이·체험</div>
+          <div class="c-meta">차 30분 · 마곡·김포공항 · 10시~18시</div>
           <div class="c-why">무료 항공박물관, 영유아 오감놀이터 &#39;푸릉푸릉&#39;</div>
           <div class="c-facts"><span class="fact">🪑 유아의자</span><span class="fact">관람 무료</span><a class="mapbtn" href="https://map.naver.com/p/entry/place/983063944" aria-label="국립항공박물관(항공배움놀이터) 네이버 지도로 열기">🗺 네이버</a><a class="mapbtn kakao" href="https://map.kakao.com/link/to/1873127229" aria-label="국립항공박물관(항공배움놀이터) 카카오 길찾기로 열기">🧭 카카오</a></div>
         </div>
@@ -1005,7 +1006,7 @@ img{max-width:100%}
         <div class="card-media"><span class="ph" style="--c:#BDE7F0;--c2:#DFF5FA" aria-hidden="true">🧸</span></div>
         <div class="card-main">
           <div class="c-name">모넬로 키즈카페 풍무점</div>
-          <div class="c-meta">차 31분 · 김포 풍무 · 키즈카페</div>
+          <div class="c-meta">차 31분 · 김포 풍무 · 11시~20시</div>
           <div class="c-why">작아서 한눈에 보이는 영유아 키즈카페, 보호자 웰컴음료</div>
           <div class="c-facts"><span class="fact strong">🍽 한눈에 보기</span><span class="fact">어린이 2시간 14,000원·1시간 8,000원</span><a class="mapbtn" href="https://map.naver.com/p/entry/place/1797750134" aria-label="모넬로 키즈카페 풍무점 네이버 지도로 열기">🗺 네이버</a><a class="mapbtn kakao" href="https://map.kakao.com/link/to/549402426" aria-label="모넬로 키즈카페 풍무점 카카오 길찾기로 열기">🧭 카카오</a></div>
         </div>
@@ -1015,7 +1016,7 @@ img{max-width:100%}
         <div class="card-media"><span class="ph" style="--c:#F6C7D8;--c2:#FBE3EC" aria-hidden="true">💧</span></div>
         <div class="card-main">
           <div class="c-name">물노리베이비 일산 벨라시타점</div>
-          <div class="c-meta">차 31분 · 일산 · 베이비카페</div>
+          <div class="c-meta">차 31분 · 일산 · 10시~22시</div>
           <div class="c-why">36개월 이하 전용, 쏘서·점퍼루·이유식 공간 완비</div>
           <div class="c-facts"><span class="fact">🪑 유아의자</span><span class="fact">수영 1시간+놀이 36,000원</span><a class="mapbtn" href="https://map.naver.com/p/entry/place/1667084568" aria-label="물노리베이비 일산 벨라시타점 네이버 지도로 열기">🗺 네이버</a><a class="mapbtn kakao" href="https://map.kakao.com/link/to/1833879358" aria-label="물노리베이비 일산 벨라시타점 카카오 길찾기로 열기">🧭 카카오</a></div>
         </div>
@@ -1025,7 +1026,7 @@ img{max-width:100%}
         <div class="card-media"><span class="ph" style="--c:#F3C8B4;--c2:#FBE3D8" aria-hidden="true">🥇</span></div>
         <div class="card-main">
           <div class="c-name">챔피언 더 블랙벨트 파라다이스시티</div>
-          <div class="c-meta">차 31분 · 영종 · 실내놀이·체험</div>
+          <div class="c-meta">차 31분 · 영종 · 10시~21시</div>
           <div class="c-why">리조트 실내 놀이터, 36개월 미만 보호자 1인 무료</div>
           <div class="c-facts"><span class="fact">🪑 유아의자</span><span class="fact">주말 어린이 2시간 30,000원</span><a class="mapbtn" href="https://map.naver.com/p/entry/place/1943388327" aria-label="챔피언 더 블랙벨트 파라다이스시티 네이버 지도로 열기">🗺 네이버</a><a class="mapbtn kakao" href="https://map.kakao.com/link/to/964520468" aria-label="챔피언 더 블랙벨트 파라다이스시티 카카오 길찾기로 열기">🧭 카카오</a></div>
         </div>
@@ -1035,7 +1036,7 @@ img{max-width:100%}
         <div class="card-media"><span class="ph" style="--c:#F5DFA8;--c2:#FCEFC8" aria-hidden="true">🍝</span></div>
         <div class="card-main">
           <div class="c-name">서가앤쿡 인천스퀘어원점</div>
-          <div class="c-meta">차 35분 · 송도·동춘 · 식당</div>
+          <div class="c-meta">차 35분 · 송도·동춘 · 11시~22시</div>
           <div class="c-why">매장 안 놀이방(7세까지)+키즈메뉴, 쇼핑몰 안이라 주차 편해요</div>
           <div class="c-facts"><span class="fact">🪑 유아의자</span><span class="fact">파스타·필라프 1만원대~</span><a class="mapbtn" href="https://map.naver.com/p/entry/place/1055077229" aria-label="서가앤쿡 인천스퀘어원점 네이버 지도로 열기">🗺 네이버</a><a class="mapbtn kakao" href="https://map.kakao.com/link/to/1935596809" aria-label="서가앤쿡 인천스퀘어원점 카카오 길찾기로 열기">🧭 카카오</a></div>
         </div>
@@ -1045,7 +1046,7 @@ img{max-width:100%}
         <div class="card-media"><span class="ph" style="--c:#BDE7F0;--c2:#DFF5FA" aria-hidden="true">🚀</span></div>
         <div class="card-main">
           <div class="c-name">아틀란티스 키즈테마파크 송도점</div>
-          <div class="c-meta">차 35분 · 송도 · 키즈카페</div>
+          <div class="c-meta">차 35분 · 송도 · 11시~19:30</div>
           <div class="c-why">만 3세까지 영유아존+수면실, 영유아 12,500원</div>
           <div class="c-facts"><span class="fact">🪑 유아의자</span><span class="fact">영유아(13~24개월) 12,500원</span><a class="mapbtn" href="https://map.naver.com/p/entry/place/1852620927" aria-label="아틀란티스 키즈테마파크 송도점 네이버 지도로 열기">🗺 네이버</a><a class="mapbtn kakao" href="https://map.kakao.com/link/to/1386474079" aria-label="아틀란티스 키즈테마파크 송도점 카카오 길찾기로 열기">🧭 카카오</a></div>
         </div>
@@ -1055,7 +1056,7 @@ img{max-width:100%}
         <div class="card-media"><span class="ph" style="--c:#F0CBA8;--c2:#FBE7D2" aria-hidden="true">🐠</span></div>
         <div class="card-main">
           <div class="c-name">김포 수산공원(카페+몬스터리움+오키드 키즈카페)</div>
-          <div class="c-meta">차 39분 · 김포 대곶 · 카페·키즈존</div>
+          <div class="c-meta">차 39분 · 김포 대곶 · 10시~21시</div>
           <div class="c-why">카페+실내 수족관·동물원+키즈카페, 24개월 미만 무료</div>
           <div class="c-facts"><span class="fact">🪑 유아의자</span><span class="fact">카페 입장 무료</span><a class="mapbtn" href="https://map.naver.com/p/entry/place/1606090627" aria-label="김포 수산공원(카페+몬스터리움+오키드 키즈카페) 네이버 지도로 열기">🗺 네이버</a><a class="mapbtn kakao" href="https://map.kakao.com/link/to/115796887" aria-label="김포 수산공원(카페+몬스터리움+오키드 키즈카페) 카카오 길찾기로 열기">🧭 카카오</a></div>
         </div>
@@ -1065,7 +1066,7 @@ img{max-width:100%}
         <div class="card-media"><span class="ph" style="--c:#F0CBA8;--c2:#FBE7D2" aria-hidden="true">🍗</span></div>
         <div class="card-main">
           <div class="c-name">어울놀이패밀리 카페 식사점</div>
-          <div class="c-meta">차 40분 · 일산 · 카페·키즈존</div>
+          <div class="c-meta">차 40분 · 일산 · 10시~22시</div>
           <div class="c-why">5세 미만 Baby Zone 분리, 식사 시켜야 이용시간 연장</div>
           <div class="c-facts"><span class="fact">어린이 2시간 13,000원</span><a class="mapbtn" href="https://map.naver.com/p/entry/place/1797213910" aria-label="어울놀이패밀리 카페 식사점 네이버 지도로 열기">🗺 네이버</a><a class="mapbtn kakao" href="https://map.kakao.com/link/to/469429718" aria-label="어울놀이패밀리 카페 식사점 카카오 길찾기로 열기">🧭 카카오</a></div>
         </div>
@@ -1075,7 +1076,7 @@ img{max-width:100%}
         <div class="card-media"><span class="ph" style="--c:#BDE7F0;--c2:#DFF5FA" aria-hidden="true">🎠</span></div>
         <div class="card-main">
           <div class="c-name">키즈스케이프 송도점</div>
-          <div class="c-meta">차 40분 · 송도 · 키즈카페</div>
+          <div class="c-meta">차 40분 · 송도 · 10:30~21시</div>
           <div class="c-why">영유아 눈높이 키즈카페, 주차 무료</div>
           <div class="c-facts"><span class="fact">🪑 유아의자</span><span class="fact">주말 어린이 2시간 18,000원·보호자 4,0…</span><a class="mapbtn" href="https://map.naver.com/p/entry/place/1286093947" aria-label="키즈스케이프 송도점 네이버 지도로 열기">🗺 네이버</a><a class="mapbtn kakao" href="https://map.kakao.com/link/to/307408032" aria-label="키즈스케이프 송도점 카카오 길찾기로 열기">🧭 카카오</a></div>
         </div>
@@ -1085,7 +1086,7 @@ img{max-width:100%}
         <div class="card-media"><span class="ph" style="--c:#F3C8B4;--c2:#FBE3D8" aria-hidden="true">🦜</span></div>
         <div class="card-main">
           <div class="c-name">애니멀클럽 송도점</div>
-          <div class="c-meta">차 40분 · 송도 · 실내놀이·체험</div>
+          <div class="c-meta">차 40분 · 송도 · 10시~19시</div>
           <div class="c-why">앵무새·토끼 먹이체험+키즈카페, 18개월 미만 무료</div>
           <div class="c-facts"><span class="fact">🪑 유아의자</span><span class="fact">90분 12,900원</span><a class="mapbtn" href="https://map.naver.com/p/entry/place/2052765874" aria-label="애니멀클럽 송도점 네이버 지도로 열기">🗺 네이버</a><a class="mapbtn kakao" href="https://map.kakao.com/link/to/300328195" aria-label="애니멀클럽 송도점 카카오 길찾기로 열기">🧭 카카오</a></div>
         </div>
@@ -1095,7 +1096,7 @@ img{max-width:100%}
         <div class="card-media"><span class="ph" style="--c:#F5DFA8;--c2:#FCEFC8" aria-hidden="true">🍕</span></div>
         <div class="card-main">
           <div class="c-name">라라코스트 인천논현점</div>
-          <div class="c-meta">차 41분 · 논현 · 식당</div>
+          <div class="c-meta">차 41분 · 논현 · 11시~21:30</div>
           <div class="c-why">놀이방+유아식기 있는 패밀리레스토랑, 주차 3시간 무료</div>
           <div class="c-facts"><span class="fact">🪑 유아의자</span><span class="fact">파스타 8,900원~</span><a class="mapbtn" href="https://map.naver.com/p/entry/place/37537453" aria-label="라라코스트 인천논현점 네이버 지도로 열기">🗺 네이버</a><a class="mapbtn kakao" href="https://map.kakao.com/link/to/27416766" aria-label="라라코스트 인천논현점 카카오 길찾기로 열기">🧭 카카오</a></div>
         </div>
@@ -1213,7 +1214,7 @@ const PLACES = [{"id":"hello-park","name":"헬로파크 청라점","cat":"키즈
 const IMG = {"adelban-wanjeong":["01.webp","02.webp","t.webp"],"bebefarm":["01.webp","02.webp","03.webp","t.webp"],"bongblee-ruwon":["01.webp","02.webp","03.webp","t.webp"],"dodam":["01.webp","02.webp","03.webp","t.webp"],"dreamteo-gyeyang5":["01.webp","02.webp","03.webp","t.webp"],"dreamteo-seo2":["01.webp","02.webp","03.webp","t.webp"],"dreamteo-seo7":["01.webp","02.webp","t.webp"],"dreamteo-yeongjong3":["01.webp","02.webp","03.webp","t.webp"],"goyang-museum":["01.webp","02.webp","03.webp","t.webp"],"hello-park":["01.webp","02.webp","t.webp"],"ic-children-science":["01.webp","02.webp","03.webp","t.webp"],"kidsdakung2":["01.webp","02.webp","03.webp","t.webp"],"komacon":["01.webp","02.webp","03.webp","t.webp"],"mow-baby":["01.webp","02.webp","t.webp"],"naughty-child":["01.webp","02.webp","03.webp","t.webp"],"playaqua":["01.webp","02.webp","03.webp","t.webp"],"seaside":["01.webp","02.webp","03.webp","t.webp"],"starfield":["01.webp","02.webp","03.webp","t.webp"],"wagle-cheongna":["01.webp","02.webp","t.webp"],"worldking-incheon":["01.webp","02.webp","03.webp","t.webp"]};
 const META = {"total": 64, "updated": "2026-12-06", "links": 128, "newIds": [], "weatherBuilt": "2026-12-07"};
 const NEW_SET = new Set(META.newIds || []);
-const AREAS = [{"v": "all", "label": "전체"}, {"v": "청라", "label": "청라 13"}, {"v": "검단", "label": "검단 8"}, {"v": "김포", "label": "김포 8"}, {"v": "기타", "label": "기타 6"}, {"v": "송도", "label": "송도 5"}, {"v": "영종", "label": "영종 5"}, {"v": "부천", "label": "부천 4"}, {"v": "일산", "label": "일산 4"}, {"v": "검암", "label": "검암 3"}, {"v": "계양", "label": "계양 3"}, {"v": "고양", "label": "고양 2"}, {"v": "루원", "label": "루원 2"}, {"v": "마곡·공항", "label": "마곡·공항 1"}];
+const AREAS = [{"v": "all", "label": "전체"}, {"v": "청라", "label": "청라", "n": 13}, {"v": "검단", "label": "검단", "n": 8}, {"v": "김포", "label": "김포", "n": 8}, {"v": "송도", "label": "송도", "n": 5}, {"v": "영종", "label": "영종", "n": 5}, {"v": "부천", "label": "부천", "n": 4}, {"v": "일산", "label": "일산", "n": 4}, {"v": "검암", "label": "검암", "n": 3}, {"v": "계양", "label": "계양", "n": 3}, {"v": "고양", "label": "고양", "n": 2}, {"v": "루원", "label": "루원", "n": 2}, {"v": "마곡·공항", "label": "마곡·공항", "n": 1}, {"v": "기타", "label": "기타", "n": 6}];
 const KINDS = [{"k": "kids", "label": "키즈카페", "cats": ["키즈카페", "베이비카페"]}, {"k": "play", "label": "실내놀이", "cats": ["실내놀이·체험", "장난감"]}, {"k": "eat", "label": "먹으면서", "cats": ["식당", "카페·키즈존"]}, {"k": "public", "label": "공공·무료", "cats": ["공공놀이"]}, {"k": "lib", "label": "도서관", "cats": ["도서관"]}, {"k": "museum", "label": "박물관·전시", "cats": ["박물관·전시"]}, {"k": "aqua", "label": "아쿠아리움", "cats": ["아쿠아리움"]}, {"k": "out", "label": "공원·야외", "cats": ["공원·자연"]}];
 const THEMES = [{"emoji": "🅿️", "label": "주차 편한 곳", "n_label": "주차", "filter": {"parking": true}, "c1": "#CFE8F5", "c2": "#E9F5FC"}, {"emoji": "🚗", "label": "차 10분 안", "n_label": "가까운", "filter": {"drive": 10}, "c1": "#FFDDBE", "c2": "#FFEEDC"}, {"emoji": "🍽", "label": "먹으며 한눈에", "n_label": "좌석", "filter": {"seat": true}, "c1": "#FFD3C4", "c2": "#FFE9DF"}, {"emoji": "🎟", "label": "입장 무료", "n_label": "무료", "filter": {"free": true}, "c1": "#D8EBC4", "c2": "#EDF7E2"}, {"emoji": "📸", "label": "사진 있는 곳", "n_label": "실내컷", "filter": {"photo": true}, "c1": "#E2D8F5", "c2": "#F2ECFB"}, {"emoji": "🍼", "label": "수유실 있음", "n_label": "아기", "filter": {"nursing": true}, "c1": "#FAD8E4", "c2": "#FCEAF1"}];
 const COURSES = [{"letter": "A", "title": "청라 반나절 · 차 10분 안", "meta": "가장 가볍게 나가는 날", "steps": [{"t": "10:30", "s": "{hello-park|헬로파크 청라점} — 볼풀·편백존, 1시간"}, {"t": "12:00", "s": "{bomi-boribap|봄이보리밥 청라점}에서 점심 (아기의자)"}, {"t": "13:30", "s": "차에서 낮잠 1시간", "nap": true}, {"t": "15:00", "s": "{cheongna-lake|청라호수공원 환상의숲놀이터} — 무료, 산책"}], "note": "낮잠을 차에서 재우면 오후 일정이 편해요. 공원은 해 지기 전(17:14)에 마무리.", "total": "차 이동 합계 약 36분 · 입장료 7,000원 + 식사"}, {"letter": "B", "title": "비 오는 날 · 검단·루원", "meta": "실내만 도는 코스", "steps": [{"t": "10:30", "s": "{bebefarm|베베팜} — 프라이빗 텐트, 실내외 함께"}, {"t": "12:30", "s": "{laracost-geomdan|라라코스트 검단} — 앉아서 놀이방이 보임"}, {"t": "14:00", "s": "차에서 낮잠", "nap": true}, {"t": "15:30", "s": "{bongblee-ruwon|봉블리 루원시티점} — 2시간 14,000원"}], "note": "베베팜은 주말 3~4인 80,000원이라 인원 확인 후 결정. 라라코스트는 영아 매트 현장 확인 필요.", "total": "차 이동 합계 약 66분 · 키즈카페 2곳 + 식사"}, {"letter": "C", "title": "무료로 놀기 · 1,000원 이하", "meta": "지갑 가볍게", "steps": [{"t": "10:00", "s": "{dreamteo-seo4|아이사랑꿈터 서해구 4호점} — 2시간 1,000원, 차 7분"}, {"t": "12:30", "s": "집에서 점심 먹이고 낮잠", "nap": true}, {"t": "15:00", "s": "{cheongna-lib|청라국제도서관 유아자료실} — 무료"}, {"t": "16:30", "s": "{cheongna-lake|청라호수공원} — 무료"}], "note": "아이사랑꿈터는 지역 주민 우선·현장 접수라 오전 일찍 가는 편이 안전해요.", "total": "차 이동 합계 약 30분 · 1,000원"}, {"letter": "D", "title": "하루 나들이 · 송도", "meta": "차 35~40분, 하루 비우는 날", "steps": [{"t": "10:00", "s": "{mow-baby|국립세계문자박물관 아장아장 놀이터} — 무료 상설전시"}, {"t": "12:00", "s": "{seoga-square1|서가앤쿡 인천스퀘어원} — 유아의자·이유식"}, {"t": "13:30", "s": "차에서 낮잠", "nap": true}, {"t": "15:30", "s": "{atlantis-songdo|아틀란티스 키즈테마파크 송도점} — 13~24개월 12,500원"}], "note": "먼 곳은 오전에 몰아서. 송도는 주차비가 붙으니 주차 확인 후 출발.", "total": "편도 39분 · 무료 박물관 + 키즈카페"}];
@@ -1229,7 +1230,7 @@ const isoDate = d => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d
 const todayISO = () => isoDate(new Date());
 const kmText = km => typeof km === "number" && isFinite(km) ? km.toFixed(1) + "km" : "";
 const driveText = d => typeof d === "number" && isFinite(d) ? `차 ${d}분` : "차 시간 미확인";
-const badgeHTML = b => b === "확인" ? '<span class="badge ok">확인</span>' : b === "부분확인" ? '<span class="badge part">부분확인</span>' : '<span class="badge part">미확인</span>';
+const badgeHTML = b => b === "확인" ? '<span class="badge ok">공식 확인</span>' : b === "부분확인" ? '<span class="badge part">일부 미확인</span>' : '<span class="badge part">미확인</span>';
 const AGE_BASE = { y: 2026, m: 12, months: 15 };
 function ageAt(iso) {
   const m = /^(\d{4})-(\d{2})/.exec(iso || "");
@@ -1387,6 +1388,7 @@ const PANELS = {
 };
 let moreOpen = false;
 function buildPanels() {
+  updateAreaCounts();
   Object.entries(PANELS).forEach(([name, P]) => {
     $("#panel-" + name).innerHTML = P.items.map(it =>
       `<button class="chip" data-${name}="${esc(P.v(it))}" aria-pressed="false">${esc(P.label(it))}</button>`).join("");
@@ -1399,6 +1401,7 @@ function syncChips() {
   const cc = $("#clearChip");
   if (cc) cc.hidden = !isFiltered();
   $$("[data-toggle]").forEach(b => b.setAttribute("aria-pressed", String(!!F[b.dataset.toggle])));
+  updateAreaCounts();
   Object.entries(PANELS).forEach(([name, P]) => {
     $$(`#panel-${name} [data-${name}]`).forEach(b => b.setAttribute("aria-pressed", String(String(P.cur()) === String(b.dataset[name]))));
   });
@@ -1411,6 +1414,23 @@ function syncChips() {
     more.setAttribute("aria-expanded", String(moreOpen));
     $("#panel-more").hidden = !moreOpen;
   }
+}
+function countWith(patch) {
+  const bak = F.area; F.area = patch; let n = 0;
+  PLACES.forEach(p => { if (matches(p)) n++; });
+  F.area = bak; return n;
+}
+function updateAreaCounts() {
+  const box = $("#panel-area");
+  if (!box || !box.children.length) return;
+  Array.from(box.children).forEach(b => {
+    const v = b.dataset.area;
+    const n = v === "all" ? countWith("all") : countWith(v);
+    const label = v === "all" ? "전체" : v;
+    b.textContent = `${label} ${n}`;
+    b.disabled = n === 0;
+    b.style.opacity = n === 0 ? ".4" : "";
+  });
 }
 function togglePanel() { moreOpen = !moreOpen; syncChips(); }
 
@@ -1535,15 +1555,15 @@ function quickHours(p) {
   const h = String(p.hours || "").replace(/\s/g, "");
   const m = h.match(/(\d{1,2}[:시]\d{0,2})\s*~\s*(\d{1,2}[:시]\d{0,2})/);
   if (m) return `${m[1].replace("시", "시")}~${m[2]}`;
-  return has(p.hours) ? "확인" : "?";
+  return has(p.hours) ? "확인 필요" : "미확인";
 }
 function quickPark(p) {
   const t = String(p.park || "");
-  if (!t) return "?";
-  if (/무료/.test(t) && /유료/.test(t)) return "확인";
+  if (!t) return "미확인";
+  if (/무료/.test(t) && /유료/.test(t)) return "일부 무료";
   if (/무료/.test(t)) return "무료";
   if (/유료/.test(t)) return "유료";
-  return "확인";
+  return "확인 필요";
 }
 function galleryHTML(p, photos) {
   return `<div class="gal" id="gal" data-n="${photos.length}" role="group" aria-label="${esc(p.name)} 사진 ${photos.length}장">
