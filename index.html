@@ -17033,8 +17033,10 @@ button.mini__c span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow
      * engines/year-end.js — YEAR_END 연말정산 통합 시뮬레이터 (근로소득 단독).
      * 명세서 V0.3 §12. 순수 함수 calculate(input, rules) → Result.
      *
-     * 표준세액공제 방식과 항목별 공제 방식을 모두 계산해 A/B로 보여주고, 선택한 방식을 결과로 쓴다.
-     * 특별소득공제·특별세액공제·월세액 공제와 표준세액공제는 상호배타이므로 한쪽만 적용한다.
+     * 표준세액공제 방식과 항목별 공제 방식을 모두 계산해 A/B로 보여주고, 결정세액이 더 낮은 방식을 최종 결과로 채택한다.
+     * 사용자가 고른 방식은 비교 기준으로 남기고, 결정세액이 같으면 고른 방식을 유지한다.
+     * 특별소득공제(§52 건강·고용보험료·주택자금)·특별세액공제·월세액 공제와 표준세액공제는
+     * §59의4⑨1호에 따라 상호배타이므로 한쪽만 적용한다.
      */
     const { BAD, baseResult, coerceInt, coerceWon, createReader, incomeTaxOf, invalidResult, minOf, pos, rateBpOf, rateText, step } = __require("engines/common.js");
     const { calculateMed } = __require("engines/med.js");
@@ -17417,6 +17419,7 @@ button.mini__c span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow
         const total = national + local;
         return {
           mode: selectedMode,
+          specialIncome: specialIncome,
           base: base,
           grossTax: grossTax,
           reduction: reduction,
@@ -17431,8 +17434,28 @@ button.mini__c span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow
         };
       }
 
-      const chosen = computeMode(mode);
-      const alternative = computeMode(mode === 'standard' ? 'itemized' : 'standard');
+      /* A/B 모두 계산 → 결정세액(국세+지방)이 더 낮은 방식을 채택. 같으면 사용자가 고른 방식을 유지한다. */
+      const MODE_LABELS = { standard: '표준세액공제', itemized: '항목별 공제' };
+      const selected = computeMode(mode);
+      const other = computeMode(mode === 'standard' ? 'itemized' : 'standard');
+      const autoSwitched = other.total < selected.total;
+      const chosen = autoSwitched ? other : selected;
+      const alternative = autoSwitched ? selected : other;
+      const appliedMode = chosen.mode;
+      const standardSide = appliedMode === 'standard' ? chosen : alternative;
+      const itemizedSide = appliedMode === 'itemized' ? chosen : alternative;
+      const modeGap = standardSide.total > itemizedSide.total ? standardSide.total - itemizedSide.total : itemizedSide.total - standardSide.total;
+      const favorText =
+        standardSide.total < itemizedSide.total
+          ? '표준세액공제가 유리(' + wonText(modeGap) + ' 적음)'
+          : itemizedSide.total < standardSide.total
+            ? '항목별 공제가 유리(' + wonText(modeGap) + ' 적음)'
+            : '두 방식 결정세액 같음';
+      const adoptionNote = autoSwitched
+        ? '선택한 ' + MODE_LABELS[mode] + '보다 ' + MODE_LABELS[appliedMode] + '가 결정세액이 ' + wonText(modeGap) + ' 적어 ' +
+          MODE_LABELS[appliedMode] + '를 최종 결과로 채택했습니다(선택값은 비교 기준).'
+        : '선택한 ' + MODE_LABELS[mode] + '를 그대로 적용했습니다(' + favorText + ').';
+      assumptions.push('공제 방식: ' + adoptionNote);
       const balance = chosen.total - ((withheldNational || 0n) + (withheldLocal || 0n));
       const effectiveRate = rateBpOf(chosen.total, grossSalary);
 
@@ -17460,6 +17483,18 @@ button.mini__c span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow
           ''
         ),
         step('연금보험료공제', '국민연금 본인부담 전액', nationalPension, 'f51a3', ''),
+        step(
+          '특별소득공제(보험료·주택자금)',
+          appliedMode === 'itemized'
+            ? '건강·고용보험료 ' + wonText(healthEmployment || 0n) + ' + 주택자금 ' + wonText(housingDeduction || 0n)
+            : '표준세액공제 채택 — 특별소득공제 미적용',
+          chosen.specialIncome,
+          'f52',
+          appliedMode === 'itemized'
+            ? '§52①(건강·고용보험료 전액)·§52④⑤(주택자금) 소득공제. 표준세액공제와 함께 받을 수 없습니다(§59의4⑨1호).'
+            : '§59의4⑨1호: 표준세액공제는 §52⑧ 특별소득공제를 신청하지 않은 경우에만 적용 — 항목별 방식에서는 ' +
+              wonText(itemizedSide.specialIncome) + '이 소득공제됩니다.'
+        ),
         step('신용카드 등 소득공제', '카드 메뉴 결과 입력', cardDeduction, 't126a2', '카드 메뉴에서 계산한 값을 그대로 입력합니다.'),
         step('종합한도 초과', '한도대상 공제 합계 − ' + wonText(capLimit), chosen.capExcess, 't132a2', '한도를 넘는 부분은 과세표준에 다시 더합니다.'),
         step('과세표준', '근로소득금액 − 소득공제 + 종합한도 초과', chosen.base, 'f14', ''),
@@ -17468,7 +17503,7 @@ button.mini__c span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow
         step('근로소득세액공제', '산출세액 구간별 공제 − 한도', chosen.earned, 'f59', '한도 ' + wonText(earnedCreditLimit(grossSalary))),
         step(
           '특별세액공제·표준세액공제',
-          mode === 'standard' ? '표준세액공제 ' + wonText(standardCredit) : '보장성보험·교육비·의료비·월세 15% 등',
+          appliedMode === 'standard' ? '표준세액공제 ' + wonText(standardCredit) : '보장성보험·교육비·의료비·월세 15% 등',
           chosen.specialCredits,
           'f59a4',
           ''
@@ -17477,6 +17512,13 @@ button.mini__c span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow
         step('그 밖의 세액공제', '연금계좌·혼인·기부금', chosen.otherCredits, 'f59a2', ''),
         step('결정세액(국세)', '산출세액 − 감면 − 세액공제', chosen.national, 'f61', ''),
         step('지방소득세', '국세 × 10%', chosen.local, 'l92', ''),
+        step(
+          '공제 방식 A/B 비교·채택',
+          'min(표준세액공제 ' + wonText(standardSide.total) + ', 항목별 공제 ' + wonText(itemizedSide.total) + ')',
+          chosen.total,
+          'f59a4',
+          favorText + ' · ' + adoptionNote
+        ),
         step('차감징수세액', '결정세액 합계 − 기납부세액', balance, 'f146', '양수는 추가 납부, 음수는 환급.')
       ];
 
@@ -17491,9 +17533,9 @@ button.mini__c span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow
         {
           label: '표준세액공제',
           value: wonText(standardCredit) + ' 정액',
-          amountWon: mode === 'standard' ? standardCredit : 0n,
+          amountWon: appliedMode === 'standard' ? standardCredit : 0n,
           sourceId: 'f59a4',
-          note: mode === 'standard' ? '적용' : '항목별 공제 선택으로 미적용'
+          note: appliedMode === 'standard' ? '적용' : '항목별 공제 채택으로 미적용'
         },
         {
           label: '자녀세액공제',
@@ -17532,7 +17574,7 @@ button.mini__c span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow
         status: 'ok',
         summary:
           '결정세액 ' + wonText(chosen.total) + ' · ' + (balance >= 0n ? '추가 납부 ' : '환급 ') + wonText(balance < 0n ? -balance : balance) +
-          ' · ' + (mode === 'standard' ? '표준세액공제' : '항목별 공제'),
+          ' · ' + MODE_LABELS[appliedMode] + (autoSwitched ? ' 자동 채택(선택: ' + MODE_LABELS[mode] + ', ' + favorText + ')' : ''),
         nationalTax: chosen.national,
         localTax: chosen.local,
         totalTax: chosen.total,
@@ -17554,7 +17596,17 @@ button.mini__c span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow
           { label: '결정세액(국세)', amount: chosen.national },
           { label: '지방소득세', amount: chosen.local },
           { label: '총 결정세액', amount: chosen.total, strong: true },
-          { label: '차감징수세액', amount: balance, note: '양수 추가 납부, 음수 환급' }
+          { label: '차감징수세액', amount: balance, note: '양수 추가 납부, 음수 환급' },
+          {
+            label: 'A안 표준세액공제 방식 총세액',
+            amount: standardSide.total,
+            note: (appliedMode === 'standard' ? '최종 채택' : '비교') + (mode === 'standard' ? ' · 선택한 방식' : '') + ' · ' + favorText
+          },
+          {
+            label: 'B안 항목별 공제 방식 총세액',
+            amount: itemizedSide.total,
+            note: (appliedMode === 'itemized' ? '최종 채택' : '비교') + (mode === 'itemized' ? ' · 선택한 방식' : '') + ' · ' + favorText
+          }
         ],
         breakdown: {
           grossSalary: grossSalary,
@@ -17579,8 +17631,11 @@ button.mini__c span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow
           local: chosen.local,
           total: chosen.total,
           balance: balance,
-          standardTotal: mode === 'standard' ? chosen.total : alternative.total,
-          itemizedTotal: mode === 'itemized' ? chosen.total : alternative.total,
+          standardTotal: standardSide.total,
+          itemizedTotal: itemizedSide.total,
+          selectedMode: mode,
+          appliedMode: appliedMode,
+          autoSwitched: autoSwitched,
           countedDependents: BigInt(counted)
         }
       };
